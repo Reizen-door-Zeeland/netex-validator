@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Regels voor flexbestanden uit het document Flexvervoer-export (de genummerde regels FLEX.*). Ze gelden alleen als het bestand flexvervoer bevat ($flex). Variabelen en sleutels staan in _basis.sch, de oplossingen in _oplossingen.sch. -->
+<sch:pattern id="FLEX.levering" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <sch:rule context="netex:CompositeFrame[$flex][exists(netex:TypeOfFrameRef[ends-with(@ref, ':NL_TT_BASELINE')])]/netex:ValidBetween">
+    <sch:assert id="FLEX.CompositeFrame.ValidBetween.C" diagnostics="FLEX.CompositeFrame.ValidBetween.C" role="WARNING" test="every $d in (netex:FromDate, netex:ToDate) satisfies matches(normalize-space($d), 'T00:00:00(\.0+)?$')">de geldigheid van de levering moet als tijd T00:00:00 hebben, gevonden: <sch:value-of select="string-join((netex:FromDate, netex:ToDate), ' tot ')"/></sch:assert>
+  </sch:rule>
+  <sch:rule context="netex:CompositeFrame[$flex][exists(netex:TypeOfFrameRef[ends-with(@ref, ':NL_TT_BASELINE')])]/netex:FrameDefaults">
+    <sch:assert id="FLEX.CompositeFrame.FrameDefaults.B" diagnostics="FLEX.CompositeFrame.FrameDefaults.B" role="WARNING" test="exists(netex:DefaultDataSourceRef/@ref)">de FrameDefaults missen de DefaultDataSourceRef</sch:assert>
+    <sch:assert id="FLEX.CompositeFrame.FrameDefaults.C" diagnostics="FLEX.CompositeFrame.FrameDefaults.C" role="WARNING" test="exists(netex:DefaultResponsibilitySetRef/@ref)">de FrameDefaults missen de DefaultResponsibilitySetRef</sch:assert>
+    <sch:assert id="FLEX.CompositeFrame.FrameDefaults.C.zone" diagnostics="FLEX.CompositeFrame.FrameDefaults.C.zone" role="WARNING" test="empty(netex:DefaultResponsibilitySetRef/@ref) or exists(key('el', netex:DefaultResponsibilitySetRef/@ref)/netex:roles/netex:ResponsibilityRoleAssignment/netex:ResponsibleAreaRef)">de ResponsibilitySet van de DefaultResponsibilitySetRef (<sch:value-of select="netex:DefaultResponsibilitySetRef/@ref"/>) verwijst niet naar een TransportAdministrativeZone</sch:assert>
+    <sch:assert id="FLEX.CompositeFrame.FrameDefaults.D" diagnostics="FLEX.CompositeFrame.FrameDefaults.D" role="WARNING" test="normalize-space((netex:DefaultLocale/netex:TimeZone)[1]) = 'Europe/Amsterdam'">de tijdzone in de FrameDefaults moet Europe/Amsterdam zijn, gevonden: '<sch:value-of select="netex:DefaultLocale/netex:TimeZone"/>'</sch:assert>
+    <sch:assert id="FLEX.CompositeFrame.FrameDefaults.E" diagnostics="FLEX.CompositeFrame.FrameDefaults.E" role="WARNING" test="normalize-space((netex:DefaultLocationSystem)[1]) = 'EPSG:4326'">het DefaultLocationSystem moet EPSG:4326 zijn, gevonden: '<sch:value-of select="netex:DefaultLocationSystem"/>'</sch:assert>
+    <sch:assert id="FLEX.CompositeFrame.FrameDefaults.F" diagnostics="FLEX.CompositeFrame.FrameDefaults.F" role="WARNING" test="normalize-space((netex:DefaultSystemOfUnits)[1]) = 'SiMetres'">het DefaultSystemOfUnits moet SiMetres zijn, gevonden: '<sch:value-of select="netex:DefaultSystemOfUnits"/>'</sch:assert>
+    <sch:assert id="FLEX.CompositeFrame.FrameDefaults.G" diagnostics="FLEX.CompositeFrame.FrameDefaults.G" role="WARNING" test="normalize-space((netex:DefaultCurrency)[1]) = 'EUR'">de DefaultCurrency moet EUR zijn, gevonden: '<sch:value-of select="netex:DefaultCurrency"/>'</sch:assert>
+  </sch:rule>
+  <sch:rule context="netex:CompositeFrame[$flex][exists(netex:TypeOfFrameRef[ends-with(@ref, ':NL_TT_BASELINE')])]">
+    <sch:assert id="FLEX.CompositeFrame.FrameDefaults" diagnostics="FLEX.CompositeFrame.FrameDefaults" role="WARNING" test="exists(netex:FrameDefaults)">het baseline-frame heeft geen FrameDefaults</sch:assert>
+    <sch:assert id="FLEX.CompositeFrame.frames.SiteFrame" diagnostics="FLEX.CompositeFrame.frames.SiteFrame" role="WARNING" test="count(netex:frames/netex:SiteFrame) = 1">een flexlevering moet precies 1 SiteFrame bevatten (de flexgebieden), gevonden: <sch:value-of select="count(netex:frames/netex:SiteFrame)"/></sch:assert>
+  </sch:rule>
+</sch:pattern>

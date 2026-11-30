@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeTEx-validator - Reizen door Zeeland</title>
+<script>try { var t = localStorage.getItem("rdz-thema"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap">
+<style>
+/* Huisstijl Reizen door Zeeland voor web apps: kaarten op #f9f9f9, paars als hoofdkleur, Rubik, geen schaduwen. Zonder headerbalk en logo: dit is een hulpmiddel, geen website. */
+:root {
+  --rdz-zwart: #000000; --rdz-wit: #ffffff;
+  --rdz-paars: #801c7f; --rdz-paars-donker: #541253;
+  --rdz-geel: #ffcd1c; --rdz-blauw: #0087cb; --rdz-rood: #e95e4e; --rdz-oranje: #ff8c47;
+  --rdz-helmgras: #b6d8ad; --rdz-dijkgras: #97bf0d;
+  --rdz-vlak: #f9f9f9; --rdz-lijn: #e4e4e4;
+  --rdz-font: 'Rubik', Arial, sans-serif;
+  --rdz-h1: 2.125rem; --rdz-h2: 1.625rem; --rdz-h3: 1.125rem; --rdz-tekst: 1rem; --rdz-klein: 0.875rem;
+  --rdz-radius: 0.5rem; --rdz-pil: 9999px; --rdz-knop: 3.0625rem; --rdz-container: 1440px;
+
+  /* thema (licht) */
+  --bg: #ffffff; --fg: #000000; --kop: #000000; --vlak: #f9f9f9; --lijn: #e4e4e4; --rand: #000000;
+  --link: #801c7f; --link-hover: #541253;
+  --knop-bg: #801c7f; --knop-fg: #ffffff; --knop-hover: #541253;
+  --knop2-rand: #801c7f; --knop2-fg: #801c7f; --knop2-hover-bg: #b6d8ad; --knop2-hover-fg: #000000;
+  --focus: #000000;
+  --tint-groen: #eef6ea; --tint-geel: #fff7e0; --tint-rood: #fcebe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0b0d; --fg: #f5f5f5; --kop: #ffffff; --vlak: #1a171a; --lijn: #3b363b; --rand: #f5f5f5;
+    --link: #b6d8ad; --link-hover: #ffffff;
+    --knop-bg: #b6d8ad; --knop-fg: #000000; --knop-hover: #ffffff;
+    --knop2-rand: #b6d8ad; --knop2-fg: #b6d8ad; --knop2-hover-bg: #b6d8ad; --knop2-hover-fg: #000000;
+    --focus: #ffffff;
+    --tint-groen: #172516; --tint-geel: #2a2410; --tint-rood: #2e1714;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d0b0d; --fg: #f5f5f5; --kop: #ffffff; --vlak: #1a171a; --lijn: #3b363b; --rand: #f5f5f5;
+  --link: #b6d8ad; --link-hover: #ffffff;
+  --knop-bg: #b6d8ad; --knop-fg: #000000; --knop-hover: #ffffff;
+  --knop2-rand: #b6d8ad; --knop2-fg: #b6d8ad; --knop2-hover-bg: #b6d8ad; --knop2-hover-fg: #000000;
+  --focus: #ffffff;
+  --tint-groen: #172516; --tint-geel: #2a2410; --tint-rood: #2e1714;
+  color-scheme: dark;
+}
+
+[hidden], .hidden { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--rdz-font); font-size: var(--rdz-tekst); line-height: 1.5rem; font-weight: 300; }
+img { max-width: 100%; }
+h1, h2, h3, p, ul, ol, dl, pre { margin: 0; }
+h1, h2, h3 { color: var(--kop); font-weight: 700; text-wrap: balance; }
+h1 { font-size: var(--rdz-h1); line-height: 2.5rem; }
+h2 { font-size: var(--rdz-h2); line-height: 2rem; }
+h3 { font-size: var(--rdz-h3); line-height: 1.5rem; }
+strong, b { font-weight: 600; }
+.klein, .note, .raw, .more { font-size: var(--rdz-klein); line-height: 1.3125rem; font-weight: 400; }
+.maat { max-width: 65ch; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+a, .link { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover, .link:hover { color: var(--link-hover); }
+
+.wrap { max-width: var(--rdz-container); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 1024px) { .wrap { padding-left: max(60px, env(safe-area-inset-left, 0px)); padding-right: max(60px, env(safe-area-inset-right, 0px)); } }
+.stapel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* overslaan en de schakelaar voor het thema */
+.skip { position: absolute; left: 16px; top: -100px; background: #fff; color: #000; padding: 12px 20px; border-radius: var(--rdz-pil); font-weight: 500; z-index: 20; --focus: #000; }
+.skip:focus { top: 16px; }
+.kop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.thema-knop { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 500 var(--rdz-klein)/1.3125rem var(--rdz-font); cursor: pointer; }
+.thema-knop .spoor { position: relative; flex: none; width: 48px; height: 28px; border: 2px solid var(--fg); border-radius: var(--rdz-pil); background: var(--bg); transition: background 0.15s; }
+.thema-knop .bol { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--fg); transition: transform 0.15s, background 0.15s; }
+.thema-knop[aria-checked="true"] .spoor { background: var(--fg); }
+.thema-knop[aria-checked="true"] .bol { background: var(--bg); transform: translateX(20px); }
+
+/* intro en lijnenstrook */
+.intro { padding-block: 32px 24px; }
+.intro p { font-weight: 400; }
+.strook { display: block; width: 100%; height: 32px; }
+.strook.kruis { height: 88px; margin-top: 48px; }
+.strook svg { overflow: visible; }
+.strook line, .strook path { stroke-width: 6; stroke-linecap: round; fill: none; }
+.strook .l-blauw { stroke: var(--rdz-blauw); }
+.strook .l-geel { stroke: var(--rdz-geel); }
+.strook .l-helmgras { stroke: var(--rdz-helmgras); }
+.strook circle { fill: #ffffff; stroke: #000000; stroke-width: 9; }
+.inhoud { padding-block: 24px 0; display: flex; flex-direction: column; gap: 16px; }
+#result, #tabMsg, #tabContent, #groups { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+#groups { gap: 8px; }
+
+/* knoppen */
+.knop { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: var(--rdz-knop); padding: 0 30px; border-radius: var(--rdz-pil);
+  border: 2px solid var(--knop-bg); background: var(--knop-bg); color: var(--knop-fg); font: 400 var(--rdz-tekst)/1.5rem var(--rdz-font); text-decoration: none; cursor: pointer; }
+.knop:hover { background: var(--knop-hover); border-color: var(--knop-hover); color: var(--knop-fg); }
+.knop.secundair { background: transparent; border-color: var(--knop2-rand); color: var(--knop2-fg); }
+.knop.secundair:hover { background: var(--knop2-hover-bg); border-color: var(--knop2-hover-bg); color: var(--knop2-hover-fg); }
+.knop.secundair[aria-pressed="true"] { background: var(--knop-bg); border-color: var(--knop-bg); color: var(--knop-fg); }
+.knop-klein { min-height: 44px; padding: 0 20px; }
+.knoppen { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.tekstknop { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--link); font: 600 var(--rdz-klein)/1.3125rem var(--rdz-font); font-variant-numeric: tabular-nums;
+  text-align: left; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
+.tekstknop:hover { color: var(--link-hover); }
+.pijl { flex: none; display: inline-block; width: 10px; height: 10px; margin: 0 8px 0 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.pijl.open { transform: translateY(-3px) rotate(45deg); }
+
+/* kaarten */
+.card { background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--rdz-radius); padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; overflow-x: auto; }
+@media (max-width: 639px) { .card { padding: 16px; } }
+
+/* uploaden */
+.drop { display: flex; flex-direction: column; align-items: center; gap: 12px; border: 2px dashed var(--link); border-radius: var(--rdz-radius); background: var(--bg); padding: 40px 16px; text-align: center; cursor: pointer; }
+.drop:hover, .drop.over { background: var(--tint-groen); }
+.drop strong { font-size: var(--rdz-h3); line-height: 1.5rem; font-weight: 700; color: var(--kop); }
+.opts { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; }
+
+/* formulieren */
+.veld { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 220px; }
+.veld label, .etiket { font-weight: 500; }
+.invoer { width: 100%; min-height: var(--rdz-knop); padding: 0 24px; border: 1px solid var(--rand); border-radius: var(--rdz-pil); background: var(--bg); color: var(--fg); font: 300 var(--rdz-tekst)/1.5rem var(--rdz-font); -webkit-appearance: none; appearance: none; }
+select.invoer { padding-right: 56px; text-overflow: ellipsis; }
+.keuze { position: relative; }
+.keuze::after { content: ""; position: absolute; right: 24px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--fg); border-bottom: 2px solid var(--fg); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.vink { display: flex; align-items: center; gap: 12px; min-height: var(--rdz-knop); }
+.vink input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--knop-bg); }
+.filters { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .filters { grid-template-columns: 1fr 1fr 1.4fr; } }
+.groep { display: flex; flex-direction: column; gap: 8px; }
+
+/* meldingen in de pagina */
+.melding { border: 2px solid; border-radius: var(--rdz-radius); padding: 16px 20px; color: var(--fg); overflow-wrap: anywhere; }
+.melding strong { font-weight: 700; }
+.melding:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+.melding.info { background: var(--tint-groen); border-color: var(--rdz-helmgras); }
+.melding.fout { background: var(--tint-rood); border-color: var(--rdz-rood); }
+.fix { margin: 4px 0 8px; padding: 8px 14px; border: 2px solid var(--rdz-helmgras); border-radius: var(--rdz-radius); background: var(--tint-groen); }
+
+/* bezig */
+.spin { display: inline-block; width: 20px; height: 20px; border: 3px solid var(--lijn); border-top-color: var(--link); border-radius: 50%; animation: r 1s linear infinite; vertical-align: -4px; margin-right: 10px; }
+@keyframes r { to { transform: rotate(360deg); } }
+
+/* uitkomst */
+.verdict { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.verdict h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.verdict h2:focus { outline: none; }
+.verdict .file { margin-top: 4px; word-break: break-all; }
+.pill { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 2px solid var(--lijn); border-radius: var(--rdz-pil); background: var(--bg); color: var(--fg); font: 600 var(--rdz-klein)/1.3125rem var(--rdz-font); white-space: nowrap; vertical-align: middle; }
+.pill.error, .pill.fout { background: var(--tint-rood); border-color: var(--rdz-rood); }
+.pill.warning, .pill.waarschuwing { background: var(--tint-geel); border-color: var(--rdz-geel); }
+.pill.info { border-color: var(--rdz-blauw); }
+.pill.ok { background: var(--tint-groen); border-color: var(--rdz-helmgras); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { display: flex; flex-direction: column; gap: 4px; background: var(--bg); border: 1px solid var(--lijn); border-left: 6px solid var(--lijn); border-radius: var(--rdz-radius); padding: 14px 16px; }
+.tile b { font-size: var(--rdz-h2); line-height: 2rem; font-weight: 700; color: var(--kop); }
+.tile span { font-size: var(--rdz-klein); line-height: 1.3125rem; font-weight: 400; }
+.tile.err { border-left-color: var(--rdz-rood); } .tile.warn { border-left-color: var(--rdz-geel); } .tile.inf { border-left-color: var(--rdz-blauw); } .tile.good { border-left-color: var(--rdz-helmgras); }
+.facts { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.facts div { font-size: var(--rdz-klein); line-height: 1.3125rem; font-weight: 400; }
+.facts b { display: block; font-size: var(--rdz-tekst); line-height: 1.5rem; font-weight: 600; }
+.steps { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: var(--rdz-klein); line-height: 1.3125rem; font-weight: 400; }
+
+/* meldingen per regel */
+.group { border: 1px solid var(--lijn); border-radius: var(--rdz-radius); background: var(--vlak); overflow: hidden; }
+.ghead { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 16px; align-items: start; padding: 16px 20px; cursor: pointer; }
+.ghead:hover { background: var(--tint-groen); }
+.ghead:focus-visible { outline-offset: -3px; }
+.ghead .n { display: flex; align-items: center; gap: 12px; font-size: var(--rdz-h3); line-height: 1.5rem; font-weight: 700; color: var(--kop); }
+.gmsg { margin-bottom: 4px; overflow-wrap: anywhere; font-weight: 400; }
+.gbody { border-top: 1px solid var(--lijn); padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 12px; overflow-x: auto; }
+
+/* tabellen */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: var(--rdz-klein); line-height: 1.3125rem; font-weight: 600; padding: 8px; border-bottom: 2px solid var(--rand); }
+td { padding: 8px; border-bottom: 1px solid var(--lijn); vertical-align: top; overflow-wrap: anywhere; }
+tr.item, tr.sub, tr.line { cursor: pointer; }
+tr.item:hover td, tr.sub:hover td, tr.line:hover td { background: var(--tint-groen); }
+td.ln { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+td:has(> .tekstknop) { padding-block: 0; }
+tr.subitem td.ln { padding-left: 28px; }
+tr.line td:first-child { white-space: nowrap; }
+td.path { font-size: var(--rdz-klein); line-height: 1.3125rem; font-weight: 400; }
+pre.ctx { background: var(--bg); border: 1px solid var(--lijn); border-radius: var(--rdz-radius); padding: 8px 0; overflow-x: auto; font: 400 var(--rdz-klein)/1.3125rem var(--rdz-font); }
+tr.ctxrow td { max-width: 0; }   /* het stukje XML schuift in zijn eigen kader en maakt de tabel niet breder */
+pre.ctx div { padding: 0 12px; white-space: pre; }
+pre.ctx div.hit { background: var(--tint-geel); box-shadow: inset 4px 0 0 var(--rdz-geel); font-weight: 600; }
+pre.ctx i { display: inline-block; width: 72px; font-style: normal; font-variant-numeric: tabular-nums; user-select: none; }
+.empty { text-align: center; }
+
+/* inhoud van het bestand */
+.kv { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 4px 16px; }
+.kv dt { font-weight: 500; } .kv dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .kv { grid-template-columns: 1fr; } .kv dd { margin-bottom: 8px; } }
+.swatch { display: inline-block; border-radius: var(--rdz-radius); padding: 0 10px; font-weight: 600; border: 1px solid var(--rand); }
+.detail { background: var(--bg); border: 1px solid var(--lijn); border-radius: var(--rdz-radius); padding: 20px; margin: 4px 0 8px; display: flex; flex-direction: column; gap: 12px; overflow-x: auto; }
+.detail h3 { margin-top: 12px; } .detail h3:first-child { margin-top: 0; }
+.matrix { overflow: auto; max-height: 460px; border: 1px solid var(--lijn); border-radius: var(--rdz-radius); background: var(--bg); }
+.matrix table { width: auto; font-size: var(--rdz-klein); line-height: 1.3125rem; }
+.matrix th, .matrix td { padding: 3px 6px; border: 1px solid var(--lijn); text-align: center; white-space: nowrap; font-weight: 400; }
+.matrix th.from { text-align: left; position: sticky; left: 0; background: var(--bg); }
+.matrix td.yes { background: var(--tint-groen); font-weight: 700; }
+#map { height: 560px; border-radius: var(--rdz-radius); border: 1px solid var(--lijn); }
+.leaflet-container { font-family: var(--rdz-font) !important; font-size: var(--rdz-klein) !important; }
+.scroll { max-height: 420px; overflow: auto; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+.bar .veld { flex: 0 1 280px; }
+
+/* footer: paarse band */
+.footer-paars { background: var(--rdz-paars); color: #fff; --focus: #fff; padding-block: 40px; }
+.footer-paars .wrap { display: flex; flex-direction: column; gap: 12px; }
+.footer-paars p, .footer-paars li { font-size: var(--rdz-klein); line-height: 1.3125rem; font-weight: 400; max-width: 90ch; }
+.footer-paars h2 { color: #fff; font-size: var(--rdz-h3); line-height: 1.5rem; margin-top: 12px; }
+.footer-paars summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; font-size: var(--rdz-klein); line-height: 1.3125rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.footer-paars summary::-webkit-details-marker { display: none; }
+.footer-paars summary::after { content: ""; width: 9px; height: 9px; margin-left: 12px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateY(-3px) rotate(45deg); transition: transform 0.15s; }
+.footer-paars details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.footer-paars details > div { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.footer-paars ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+pre.lic { white-space: pre-wrap; background: var(--rdz-paars-donker); color: #fff; border-radius: var(--rdz-radius); padding: 16px 20px; font: 400 var(--rdz-klein)/1.3125rem var(--rdz-font); max-width: 100ch; }
+
+@media (max-width: 720px) { td.path, th.path { display: none; } .ghead { grid-template-columns: 1fr auto; } .ghead > .pill { grid-column: 1 / -1; justify-self: start; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Overslaan en naar de inhoud gaan</a>
+
+<main id="inhoud">
+  <div class="wrap intro stapel">
+    <div class="kop">
+      <h1>NeTEx-validator</h1>
+      <button class="thema-knop" id="thema" type="button" role="switch" aria-checked="false" aria-label="Donker thema">
+        <span>Donker</span>
+        <span class="spoor" aria-hidden="true"><span class="bol"></span></span>
+      </button>
+    </div>
+    <p class="maat">Controleer een NeTEx-bestand tegen de CEN XSD en de regels van het Nederlandse profiel. Het bestand blijft op deze computer.</p>
+  </div>
+
+  <svg class="strook" aria-hidden="true" focusable="false" height="32">
+    <line class="l-helmgras" x1="0" y1="16" x2="100%" y2="16"/>
+    <circle cx="12%" cy="16" r="10.5"/>
+  </svg>
+
+  <div class="wrap inhoud">
+  <section class="card" id="upload" aria-label="Bestand kiezen">
+    <div class="drop" id="drop" tabindex="0" role="button">
+      <strong>Sleep een NeTEx-bestand hierheen of kies een bestand</strong>
+      <span>.xml, .xml.gz of .zip met één xml-bestand</span>
+      <input type="file" id="file" accept=".xml,.gz,.zip" class="hidden" tabindex="-1">
+    </div>
+    <div class="opts">
+      <div class="veld" style="flex: 0 1 360px">
+        <label for="version">Profielversie</label>
+        <div class="keuze"><select class="invoer" id="version"><option value="auto">automatisch (uit het bestand)</option></select></div>
+      </div>
+      <div class="vink"><input type="checkbox" id="cen" checked> <label for="cen">Controleer ook de CEN XSD</label></div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="busy" role="status">
+    <p><span class="spin" aria-hidden="true"></span><b id="busyName"></b></p>
+    <p class="note"><span id="busyStep"></span> · <span id="busyTime"></span></p>
+    <p class="note">Een grote dienstregeling (25 MB) duurt ongeveer twee minuten.</p>
+  </section>
+
+  <section class="hidden stapel" id="fail"></section>
+
+  <div id="result" class="hidden">
+    <section class="card" aria-labelledby="verdict">
+      <div class="verdict">
+        <div><h2 id="verdict" tabindex="-1"></h2><div class="file klein" id="fileInfo"></div></div>
+        <div class="knoppen"><a class="knop secundair" id="csv">Download alle meldingen (CSV)</a><button class="knop" type="button" id="again">Kies een ander bestand</button></div>
+      </div>
+      <div class="facts" id="facts"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="steps" id="steps"></div>
+    </section>
+
+    <div class="knoppen" id="tabs"><button class="knop secundair knop-klein" type="button" data-tab="msg" aria-pressed="true" id="tabMsgBtn">Meldingen</button><button class="knop secundair knop-klein" type="button" data-tab="content" aria-pressed="false">Inhoud van het bestand</button></div>
+
+    <div id="tabMsg">
+    <section class="card" id="filters" aria-label="Meldingen filteren">
+      <div class="groep">
+        <span class="etiket" id="sevLabel">Soort melding</span>
+        <div class="knoppen" id="sev" role="group" aria-labelledby="sevLabel">
+          <button class="knop secundair knop-klein" type="button" data-sev="" aria-pressed="true">Alles</button><button class="knop secundair knop-klein" type="button" data-sev="error" aria-pressed="false">Fouten</button><button class="knop secundair knop-klein" type="button" data-sev="warning" aria-pressed="false">Waarschuwingen</button><button class="knop secundair knop-klein" type="button" data-sev="info" aria-pressed="false">Informatie</button>
+        </div>
+      </div>
+      <div class="filters">
+        <div class="veld"><label for="cat">Categorie</label><div class="keuze"><select class="invoer" id="cat"></select></div></div>
+        <div class="veld"><label for="type">Soort object</label><div class="keuze"><select class="invoer" id="type"></select></div></div>
+        <div class="veld"><label for="q">Zoek in de meldingen</label><input class="invoer" type="search" id="q" placeholder="Regel, melding, object of pad"></div>
+      </div>
+    </section>
+
+    <div id="groups"></div>
+    </div>
+
+    <div id="tabContent" class="hidden"></div>
+  </div>
+  </div>
+
+  <svg class="strook kruis" aria-hidden="true" focusable="false" height="88">
+    <line class="l-geel" x1="30%" y1="16" x2="46%" y2="16"/>
+    <line class="l-blauw" x1="0" y1="72" x2="46%" y2="72"/>
+    <svg x="46%" y="0" width="54%" height="88" overflow="visible">
+      <path class="l-geel" d="M0 16 L48 64"/>
+      <line class="l-geel" x1="48" y1="64" x2="100%" y2="64"/>
+      <path class="l-blauw" d="M0 72 L16 72 L56 32"/>
+      <line class="l-blauw" x1="56" y1="32" x2="60%" y2="32"/>
+      <circle cx="60%" cy="32" r="10.5"/>
+    </svg>
+    <circle cx="30%" cy="16" r="10.5"/>
+  </svg>
+</main>
+
+<footer>
+  <div class="footer-paars">
+    <div class="wrap">
+      <p><b>NeTEx-validator</b> · © 2026 Reizen door Zeeland · vrij te gebruiken onder de MIT-licentie, zonder garantie.</p>
+      <p>De uitkomst van een controle is een hulpmiddel en geen goedkeuring van een levering: of een bestand wordt geaccepteerd, bepaalt de ontvanger.</p>
+      <details><summary>Licentie en bronnen</summary>
+        <div>
+        <h2>Licentie (MIT)</h2>
+        <pre class="lic" lang="en">Copyright (c) 2026 Reizen door Zeeland
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+        <h2>Bronnen van anderen</h2>
+        <ul>
+          <li><b>NeTEx Nederlands profiel</b>: de regels volgen de specificaties van het Platform BISON (Samenwerkingsverband DOVA); die documenten vallen onder CC BY-ND 3.0 NL. De BISON-regels worden ongewijzigd gebruikt.</li>
+          <li><b>NeTEx</b>: het XML-schema van CEN (NeTEx 2.0.0), GPL-3.0.</li>
+          <li><b>Kaart</b>: © OpenStreetMap-bijdragers (ODbL), getoond met Leaflet (BSD-2-Clause).</li>
+          <li><b>Software</b>: SchXslt (MIT) en SaxonC-HE (MPL-2.0) voor de regels, lxml (BSD-3-Clause), pyproj (MIT).</li>
+        </ul>
+        <p>De licentie geldt voor deze validator zelf, niet voor de bestanden die je ermee controleert en niet voor de bronnen hierboven.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const nl = n => Number(n).toLocaleString("nl-NL");
+const PAGE = 50;
+let job = null, state = {sev: "", cat: "", type: "", q: "", open: new Set(), sub: new Set(), shown: {}};
+
+// ---------------------------------------------------------------- licht en donker: volgt het apparaat, de keuze wordt per kijker onthouden
+{
+  const root = document.documentElement, sw = $("thema"), mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const now = () => { const t = root.getAttribute("data-theme"); return t === "dark" || t === "light" ? t : mq && mq.matches ? "dark" : "light"; };
+  const paint = () => sw.setAttribute("aria-checked", now() === "dark" ? "true" : "false");
+  sw.onclick = () => { const t = now() === "dark" ? "light" : "dark"; root.setAttribute("data-theme", t); try { localStorage.setItem("rdz-thema", t); } catch (e) {} paint(); };
+  if (mq && mq.addEventListener) mq.addEventListener("change", paint);
+  paint();
+}
+
+// Enter of spatie op een eigen knop (role=button) werkt als een klik.
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('[role="button"][tabindex]')) { e.preventDefault(); e.target.click(); }
+});
+const pressed = (box, hit) => { for (const b of box.children) b.setAttribute("aria-pressed", hit(b) ? "true" : "false"); };
+const arrow = open => `<span class="pijl${open ? " open" : ""}" aria-hidden="true"></span>`;
+
+fetch("/api/info").then(r => r.json()).then(info => {
+  for (const v of info.versions) $("version").insertAdjacentHTML("beforeend", `<option value="${esc(v)}">${esc(v)}</option>`);
+  if (!info.cen) { $("cen").checked = false; $("cen").disabled = true; }
+});
+
+const drop = $("drop"), input = $("file");
+drop.onclick = () => input.click();
+input.onclick = e => e.stopPropagation();
+input.onchange = () => input.files[0] && start(input.files[0]);
+for (const ev of ["dragenter", "dragover"]) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); });
+for (const ev of ["dragleave", "drop"]) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); });
+drop.addEventListener("drop", e => e.dataTransfer.files[0] && start(e.dataTransfer.files[0]));
+window.addEventListener("dragover", e => e.preventDefault());
+window.addEventListener("drop", e => e.preventDefault());
+$("again").onclick = () => { show("upload"); input.value = ""; drop.focus(); };
+
+function show(what) {
+  for (const id of ["upload", "busy", "fail", "result"]) $(id).classList.toggle("hidden", id !== what);
+}
+function failed(text) {
+  $("fail").innerHTML = `<p class="melding fout" id="failMsg" tabindex="-1"><strong>Fout:</strong> Het valideren is niet gelukt. ${esc(text)}</p><p><button class="knop" type="button" id="retry">Probeer het opnieuw</button></p>`;
+  $("retry").onclick = () => { show("upload"); input.value = ""; drop.focus(); };
+  show("fail"); $("failMsg").focus();
+}
+
+async function start(file) {
+  show("busy");
+  $("busyName").textContent = file.name;
+  $("busyStep").textContent = "Uploaden";
+  $("busyTime").textContent = "";
+  try {
+    const r = await fetch(`/api/validate?version=${encodeURIComponent($("version").value)}&cen=${$("cen").checked ? 1 : 0}`,
+      {method: "POST", body: file, headers: {"X-Filename": encodeURIComponent(file.name)}});
+    const j = await r.json();
+    if (!r.ok) return failed(j.error || r.statusText);
+    poll(j.id);
+  } catch (e) { failed(String(e)); }
+}
+
+async function poll(id) {
+  try {
+    const j = await (await fetch(`/api/job/${id}`)).json();
+    if (j.status === "busy") {
+      $("busyStep").textContent = j.step + (j.waiting ? ` (${j.waiting} bestand(en) voor je)` : "");
+      $("busyTime").textContent = `${Math.round(j.seconds)} s`;
+      return setTimeout(() => poll(id), 800);
+    }
+    if (j.status === "error") return failed(j.error);
+    job = j;
+    state = {sev: "", cat: "", type: "", q: "", open: new Set(), sub: new Set(), shown: {}};
+    render();
+  } catch (e) { failed(String(e)); }
+}
+
+function render() {
+  content = null; mapState = null; setTab("msg");
+  const r = job.result;
+  const bad = r.errors > 0;
+  $("verdict").innerHTML = bad ? `<span class="pill error">Afgekeurd</span> ${nl(r.errors)} ${r.errors === 1 ? "fout" : "fouten"}`
+    : r.warnings ? `<span class="pill warning">Goedgekeurd met waarschuwingen</span>` : `<span class="pill ok">Goedgekeurd</span> ${r.infos ? "alleen informatie" : "geen meldingen"}`;
+  $("fileInfo").textContent = `${job.name} · ${(job.size / 1048576).toLocaleString("nl-NL", {maximumFractionDigits: 1})} MB · ${Math.round(job.seconds)} s`;
+  const kinds = {NL_TT_BASELINE: "dienstregeling", NL_VEHICLES: "voertuigen", NL_VEH_RESOURCE: "voertuigen"};
+  const used = r.version === "?" ? "geen (versie onbekend)" : r.version + (r.found_version && !r.version.startsWith(r.found_version) ? " (zelf gekozen)" : "");
+  const fact = (label, value) => `<div>${label}<b>${esc(value || "niet gevonden")}</b></div>`;
+  $("facts").innerHTML = fact("NL-profiel in het bestand", r.found_version) + fact("NeTEx-versie", r.netex_version) +
+    fact("Soort bestand", r.frame_type ? (kinds[r.frame_type] ? `${kinds[r.frame_type]} (${r.frame_type})` : r.frame_type) : "") + fact("Gecontroleerd met regels van", used);
+  $("tiles").innerHTML =
+    `<div class="tile ${r.errors ? "err" : "good"}"><b>${nl(r.errors)}</b><span>fouten</span></div>` +
+    `<div class="tile ${r.warnings ? "warn" : "good"}"><b>${nl(r.warnings)}</b><span>waarschuwingen</span></div>` +
+    `<div class="tile ${r.infos ? "inf" : ""}"><b>${nl(r.infos)}</b><span>informatie</span></div>` +
+    `<div class="tile"><b>${nl(r.groups.length)}</b><span>regels met meldingen</span></div>` +
+    `<div class="tile"><b>${nl(Object.keys(r.types).length)}</b><span>soorten objecten geraakt</span></div>`;
+  $("steps").innerHTML = r.steps.map(s => `<span><b>${esc(s.name)}</b> <span class="pill ${esc(s.state)}">${esc(s.state)}</span> ${esc(s.note)}${s.seconds >= 1 ? ` · ${Math.round(s.seconds)} s` : ""}</span>`).join("");
+  $("csv").href = `/api/job/${job.id}/csv`;
+  const cats = [...new Set(r.groups.map(g => g.cat))].sort();
+  $("cat").innerHTML = `<option value="">Alle categorieën</option>` + cats.map(c => `<option>${esc(c)}</option>`).join("");
+  $("type").innerHTML = `<option value="">Alle objecten</option>` + Object.entries(r.types).map(([t, n]) => `<option value="${esc(t)}">${esc(t)} (${nl(n)})</option>`).join("");
+  $("q").value = "";
+  pressed($("sev"), b => b.dataset.sev === "");
+  $("tabMsgBtn").textContent = `Meldingen (${nl(r.errors + r.warnings + r.infos)})`;
+  $("filters").classList.toggle("hidden", !r.groups.length);
+  renderGroups();
+  show("result");
+  $("verdict").focus();
+}
+
+function itemsOf(g) {
+  const q = state.q.toLowerCase();
+  const ruleHit = q && (g.rule.toLowerCase().includes(q));
+  return g.items.filter(it => (!state.type || it.type === state.type) &&
+    (!q || ruleHit || `${it.msg} ${it.obj} ${it.path}`.toLowerCase().includes(q)));
+}
+
+function renderGroups() {
+  const r = job.result;
+  const filtered = !!(state.type || state.q);
+  let html = "";
+  subKeys = [];
+  for (const g of r.groups) {
+    if (state.sev && g.sev !== state.sev) continue;
+    if (state.cat && g.cat !== state.cat) continue;
+    const items = filtered ? itemsOf(g) : g.items;
+    if (filtered && !items.length) continue;
+    const count = filtered ? items.length : g.count;
+    const open = state.open.has(g.rule);
+    const sample = g.same_text || g.rule === "XSD.buiten-profiel" ? esc(g.sample) : `${esc(g.sample)} <span class="klein">(en andere meldingen)</span>`;
+    const top = Object.entries(g.types).slice(0, 4).map(([t, n]) => `${esc(t)} ${nl(n)}×`).join(" · ");
+    html += `<div class="group"><div class="ghead" role="button" tabindex="0" aria-expanded="${open}" data-rule="${esc(g.rule)}">
+      <span class="pill ${g.sev}">${{error: "Fout", warning: "Waarschuwing", info: "Informatie"}[g.sev]}</span>
+      <div><div class="gmsg">${sample}</div>${g.fix ? `<div class="fix"><b>Oplossing:</b> ${esc(g.fix)}</div>` : ""}<span class="klein">${esc(g.rule)}</span> <span class="pill cat">${esc(g.cat)}</span> <span class="klein">${top}</span></div>
+      <div class="n"><span>${nl(count)}×</span>${arrow(open)}</div></div>`;
+    if (open) html += body(g, items);
+    html += `</div>`;
+  }
+  $("groups").innerHTML = html || `<div class="card empty">${r.groups.length ? "Geen meldingen met dit filter." : "Geen meldingen. Het bestand voldoet aan alle controles."}</div>`;
+}
+
+// Binnen een regel: dezelfde meldingstekst die vaker dan 2 keer voorkomt wordt één rij met een aantal; kies de rij om de plekken te zien.
+let subKeys = [];
+function body(g, items) {
+  const n = state.shown[g.rule] || PAGE;
+  const place = it => `<tr class="item${it.sub ? " subitem" : ""}" data-line="${it.line ?? ""}">
+      <td class="ln">${it.line ? `<button type="button" class="tekstknop">regel ${nl(it.line)}</button>` : "–"}</td><td>${esc(it.obj || it.type)}</td>
+      ${g.same_text ? "" : `<td>${it.sub ? "" : esc(it.msg)}</td>`}<td class="path">${esc(it.path)}</td></tr>`;
+  let entries = items;
+  if (!g.same_text) {
+    const by = new Map();
+    for (const it of items) { if (!by.has(it.msg)) by.set(it.msg, []); by.get(it.msg).push(it); }
+    entries = []; const seen = new Set();
+    for (const it of items) {
+      const b = by.get(it.msg);
+      if (b.length <= 2) entries.push(it);
+      else if (!seen.has(it.msg)) { seen.add(it.msg); entries.push({bucket: b, msg: it.msg}); }
+    }
+  }
+  const rows = entries.slice(0, n).map(en => {
+    if (!en.bucket) return place(en);
+    const key = g.rule + "\u0001" + en.msg, open = state.sub.has(key);
+    subKeys.push(key);
+    const types = [...new Set(en.bucket.map(it => it.type))].slice(0, 3).join(", ");
+    let h = `<tr class="sub" data-sub="${subKeys.length - 1}"><td class="ln"><button type="button" class="tekstknop" aria-expanded="${open}">${arrow(open)}${nl(en.bucket.length)}×</button></td><td>${esc(types)}</td><td>${esc(en.msg)}</td><td class="path">${open ? "" : "bekijk de plekken"}</td></tr>`;
+    if (open) h += en.bucket.slice(0, 200).map(it => place({...it, sub: true})).join("") +
+      (en.bucket.length > 200 ? `<tr class="subitem"><td colspan="4">De eerste 200 van ${nl(en.bucket.length)} plekken staan hier. De CSV bevat ze allemaal.</td></tr>` : "");
+    return h;
+  }).join("");
+  let more = "";
+  if (entries.length > n) more = `<div class="more knoppen"><button type="button" class="knop secundair knop-klein" data-more="${esc(g.rule)}">Toon er nog ${Math.min(PAGE * 4, entries.length - n)}</button> ${nl(n)} van ${nl(entries.length)} rijen getoond</div>`;
+  else if (g.count > g.items.length) more = `<div class="more">De eerste ${nl(g.items.length)} van ${nl(g.count)} meldingen staan hier. De CSV bevat ze allemaal.</div>`;
+  return `<div class="gbody"><table><thead><tr><th>Plek</th><th>Object</th>${g.same_text ? "" : "<th>Melding</th>"}<th class="path">Pad</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="note">Kies een regel om dat stuk van het bestand te zien.</div>${more}</div>`;
+}
+
+const refocus = (box, sel) => { const el = box.querySelector(sel); if (el) el.focus(); };
+$("groups").addEventListener("click", async e => {
+  const more = e.target.closest("[data-more]");
+  if (more) { const k = more.dataset.more; state.shown[k] = (state.shown[k] || PAGE) + PAGE * 4; renderGroups(); return refocus($("groups"), `[data-more="${CSS.escape(k)}"], .ghead[data-rule="${CSS.escape(k)}"]`); }
+  const sub = e.target.closest("tr.sub");
+  if (sub) { const i = +sub.dataset.sub, k = subKeys[i]; state.sub.has(k) ? state.sub.delete(k) : state.sub.add(k); renderGroups(); return refocus($("groups"), `tr.sub[data-sub="${i}"] button`); }
+  const head = e.target.closest(".ghead");
+  if (head) { const k = head.dataset.rule; state.open.has(k) ? state.open.delete(k) : state.open.add(k); renderGroups(); return refocus($("groups"), `.ghead[data-rule="${CSS.escape(k)}"]`); }
+  const row = e.target.closest("tr.item");
+  if (!row || !row.dataset.line) return;
+  const next = row.nextElementSibling;
+  if (next && next.classList.contains("ctxrow")) return next.remove();
+  const c = await (await fetch(`/api/job/${job.id}/context?line=${row.dataset.line}`)).json();
+  const lines = c.lines.map((l, i) => `<div class="${c.first + i === c.line ? "hit" : ""}"><i>${c.first + i}</i>${esc(l)}</div>`).join("");
+  row.insertAdjacentHTML("afterend", `<tr class="ctxrow"><td colspan="4"><pre class="ctx">${lines}</pre></td></tr>`);
+});
+
+// ---------------------------------------------------------------- tab "Inhoud": what is in the file, without reading the XML
+let content = null, mapState = null, openLines = new Set();
+const WORDS = {
+  callOffice: "telefonisch", online: "via internet", mobileApp: "in de app", callDriver: "bij de chauffeur", text: "per sms", none: "niet nodig",
+  advanceAndDayOfTravel: "vooraf en op de dag zelf", advanceOnly: "alleen vooraf", untilPreviousDay: "tot en met de dag ervoor", dayOfTravelOnly: "alleen op de dag zelf",
+  timeOfTravelOnly: "alleen op het moment van reizen", onReservation: "bij reserveren", onBoarding: "bij instappen", beforeBoarding: "voor het instappen",
+  inAdvanceOnly: "alleen vooraf", onCheckIn: "bij inchecken", onCheckOut: "bij uitchecken", afterBoarding: "na het instappen",
+  public: "voor iedereen", authorisedPublic: "voor geregistreerde reizigers", staff: "alleen voor personeel",
+  mixedFlexible: "gemengd: haltes en vrije gebieden", fixedStopAreaWide: "van halte naar halte in een gebied", freeAreaAreaWide: "van deur tot deur in een gebied",
+  flexibleAreasOnly: "alleen flexgebieden", corridorService: "corridor", mainRouteWithFlexibleEnds: "vaste route met flexibele uiteinden",
+  hailAndRideSections: "instappen langs de route", mixedFlexibleAndFixed: "flex en vaste lijn gemengd", fixed: "vaste lijn",
+  demandAndResponseBus: "bus op afroep", true: "ja", false: "nee", unknown: "onbekend", partial: "gedeeltelijk",
+};
+const word = v => String(v || "").split(/\s+/).filter(Boolean).map(x => WORDS[x] || x).join(", ");
+const withRaw = v => v ? `${esc(word(v))} <span class="raw">${esc(v)}</span>` : "";
+const link = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>` : "";
+const day = d => d ? d.split("-").reverse().join("-") : "";
+const kv = rows => `<dl class="kv">${rows.filter(r => r[1]).map(r => `<dt>${esc(r[0])}</dt><dd>${r[1]}</dd>`).join("")}</dl>`;
+const km = m => m ? `${(Number(m) / 1000).toLocaleString("nl-NL", {maximumFractionDigits: 1})} km <span class="raw">${esc(m)} m</span>` : "";
+
+function setTab(tab) {
+  pressed($("tabs"), b => b.dataset.tab === tab);
+  $("tabMsg").classList.toggle("hidden", tab !== "msg");
+  $("tabContent").classList.toggle("hidden", tab !== "content");
+  if (tab === "content" && !content) loadContent();
+}
+$("tabs").onclick = e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); };
+
+async function loadContent() {
+  $("tabContent").innerHTML = `<section class="card" role="status"><p><span class="spin" aria-hidden="true"></span>Inhoud ophalen</p></section>`;
+  try {
+    content = await (await fetch(`/api/job/${job.id}/content`)).json();
+    openLines = new Set(content.lines && content.lines.length === 1 ? [0] : []);
+    renderContent();
+  } catch (e) { $("tabContent").innerHTML = `<p class="melding fout"><strong>Fout:</strong> De inhoud kon niet worden opgehaald: ${esc(e)}</p>`; }
+}
+
+function hours(c) { return c.bands.length ? c.bands.map(b => `${esc(b[0])}–${esc(b[1])} uur`).join(" en ") : "hele dag (geen tijdvak)"; }
+function when(c) {
+  if (c.days === 1) return `alleen ${day(c.first_day)}`;
+  const wd = c.weekdays.length === 7 ? "elke dag" : c.weekdays.join(" ");
+  return `${wd}, ${c.days} dagen van ${day(c.first_day)} t/m ${day(c.last_day)}`;
+}
+
+function runs(l) {
+  if (l.weekdays.length) {
+    const sig = w => `${w.min}-${w.max}`, groups = [];
+    for (const w of l.weekdays) { const g = groups[groups.length - 1]; g && g.sig === sig(w) ? g.days.push(w.day) : groups.push({sig: sig(w), days: [w.day], w}); }
+    const first = l.weekdays.map(w => w.first).sort()[0], last = l.weekdays.map(w => w.last).sort().pop();
+    return groups.map(g => `${g.days.length > 2 ? g.days[0] + "–" + g.days[g.days.length - 1] : g.days.join(" ")} ${g.w.min === g.w.max ? g.w.min : g.w.min + "–" + g.w.max}`).join(", ") +
+      ` ritten per dag · ${esc(first)}–${esc(last)}`;
+  }
+  const main = l.conditions[0];
+  return main ? `${esc(when(main))}, ${hours(main)}${l.conditions.length > 1 ? ` <span class="raw">+${l.conditions.length - 1} afwijkend</span>` : ""}` : "";
+}
+
+function lineDetail(l) {
+  const r = l.rules, b = l.booking;
+  let h = kv([
+    ["Omschrijving", esc(l.description)], ["Meer informatie", link(l.url)],
+    ["Vervoerder", esc(l.operator)], ["Opdrachtgever", esc(l.authority)], ["Merk en label", esc([l.brand, l.label].filter(Boolean).join(" · "))],
+    ["Soort flexdienst", withRaw(l.flex_type)], ["Formule", esc(l.service)],
+    ["Kleur in de reisplanner", l.colour ? `<span class="swatch" style="background:#${esc(l.colour)};color:#${esc(l.text_colour || "000000")}">${esc(l.name || l.code)}</span> <span class="raw">${esc(l.colour)} / ${esc(l.text_colour)}</span>` : ""],
+    ["Toegankelijk", [l.accessible && `mindervaliden: ${word(l.accessible)}`, l.wheelchair && `rolstoel: ${word(l.wheelchair)}`].filter(Boolean).map(esc).join(" · ")],
+    ["Actuele informatie", l.monitored ? esc(word(l.monitored)) : ""],
+  ]);
+  if (r.min_distance || r.max_distance || r.pt_factor || r.pt_absolute || r.pt_window) h += `<h3>Wanneer een reisplanner deze lijn mag tonen</h3>` + kv([
+    ["Kortste rit", km(r.min_distance)], ["Langste rit", km(r.max_distance)],
+    ["Alleen als het ov", r.pt_factor ? `minstens ${esc(r.pt_factor.replace(".", ","))} keer zo lang duurt` : r.pt_absolute ? `minstens ${esc(r.pt_absolute)} langer duurt` : ""],
+    ["En er geen ov vertrekt", r.pt_window ? `binnen ${esc(r.pt_window)} voor of na de gewenste tijd, vanaf de opstaphalte` : ""],
+  ]);
+  if (b) h += `<h3>Reserveren</h3>` + kv([
+    ["Hoe", withRaw(b.methods)], ["Voor wie", withRaw(b.access)], ["Wanneer reserveren", withRaw(b.book_when)],
+    ["Uiterlijk", b.min ? `${esc(b.min)} voor vertrek` : ""], ["Op zijn vroegst", b.max ? `${esc(b.max)} vooraf` : ""], ["Uiterste tijdstip op de dag", esc(b.latest)],
+    ["Betalen", withRaw(b.buy_when)], ["Reserveerlink", link(b.booking_url)], ["Tekst voor de reiziger", esc(b.note)],
+    ["Contact", [esc(b.phone), esc(b.email), link(b.url), esc(b.details)].filter(Boolean).join(" · ")],
+  ]);
+  if (l.weekdays.length) {
+    h += `<h3>Ritten per dag</h3><table><thead><tr><th>Dag</th><th>Ritten per dag</th><th>Eerste vertrek</th><th>Laatste vertrek</th><th>Aantal dagen in het bestand</th></tr></thead><tbody>` +
+      l.weekdays.map(w => `<tr><td>${esc(w.day)}</td><td>${w.min === w.max ? nl(w.min) : `${nl(w.min)} tot ${nl(w.max)}`}</td><td>${esc(w.first)}</td><td>${esc(w.last)}</td><td>${nl(w.dates)}</td></tr>`).join("") + `</tbody></table>`;
+    if (l.variants.length) h += `<h3>Routevarianten (${nl(l.variants_total)})</h3><table><thead><tr><th>Van</th><th>Naar</th><th>Bestemming op de bus</th><th>Haltes</th><th>Ritten</th></tr></thead><tbody>` +
+      l.variants.map(v => `<tr><td>${esc(v.from)}</td><td>${esc(v.to)}</td><td>${esc(v.destination)}</td><td>${nl(v.stops)}</td><td>${nl(v.journeys)}</td></tr>`).join("") + `</tbody></table>` +
+      (l.variants_total > l.variants.length ? `<div class="note">De ${l.variants.length} drukste van ${nl(l.variants_total)} varianten staan hier.</div>` : "") +
+      `<div class="note">Het aantal ritten bij een variant telt elke rit één keer, ook als hij op meerdere dagen rijdt.</div>`;
+  } else if (l.conditions.length) h += `<h3>Wanneer de lijn rijdt</h3><table><thead><tr><th>Dagen</th><th>Tijden</th><th>Verbindingen</th></tr></thead><tbody>` +
+    l.conditions.map(c => `<tr><td>${esc(when(c))}</td><td>${hours(c)}</td><td>${nl(c.journeys)}</td></tr>`).join("") + `</tbody></table>`;
+  if (l.points.length) {
+    h += `<h3>Punten waartussen gereisd kan worden (${l.points.length})</h3><table><thead><tr><th>Naam</th><th>Soort</th><th>Haltes</th></tr></thead><tbody>` +
+      l.points.map(p => `<tr><td>${esc(p.name || p.id)}</td><td>${esc(p.kind)}</td><td>${p.kind === "haltegroep" ? nl(p.stops) : p.kind === "vrij gebied" ? "elk adres" : ""}</td></tr>`).join("") + `</tbody></table>`;
+    const n = l.points.length, total = n * n;
+    h += `<h3>Toegestane verbindingen: ${nl(l.pairs.length)} van de ${nl(total)} combinaties</h3>`;
+    if (n <= 30) {
+      const ok = new Set(l.pairs.map(p => p[0] * 1000 + p[1]));
+      h += `<div class="matrix"><table><thead><tr><th class="from">van ↓ naar →</th>${l.points.map((p, i) => `<th title="${esc(p.name)}">${i + 1}</th>`).join("")}</tr></thead><tbody>` +
+        l.points.map((p, i) => `<tr><th class="from">${i + 1}. ${esc(p.name || p.id)}</th>${l.points.map((q, j) => ok.has(i * 1000 + j) ? `<td class="yes" title="${esc(p.name)} → ${esc(q.name)}">●</td>` : `<td class="no" title="niet toegestaan">·</td>`).join("")}</tr>`).join("") +
+        `</tbody></table></div><div class="note">Een stip betekent: van het punt links naar het punt met dat nummer bovenaan mag gereisd worden.</div>`;
+    }
+  }
+  return `<div class="detail">${h}</div>`;
+}
+
+function renderContent() {
+  const c = content;
+  if (c.error) { $("tabContent").innerHTML = `<p class="melding fout"><strong>Fout:</strong> De inhoud kon niet worden gelezen: ${esc(c.error)}</p>`; return; }
+  const d = c.delivery;
+  let h = `<section class="card"><h2>De levering</h2>` + kv([
+    ["Omschrijving", esc(d.description)], ["Aanbieder", esc([d.participant, d.codespace && d.codespace !== d.participant ? `codespace ${d.codespace}` : ""].filter(Boolean).join(" · "))],
+    ["Geldig", d.valid_from ? `${day(d.valid_from)} t/m ${day(d.valid_to)}` : ""], ["Gepubliceerd", esc(d.timestamp.replace("T", " ").replace("Z", " UTC"))],
+    ["NL-profiel", esc(d.profile)], ["Onderdelen", `<span class="raw">${esc([...new Set(d.frames)].join(" · "))}</span>`],
+  ]) + `<div class="tiles">${c.counts.map(x => `<div class="tile"><b>${nl(x[1])}</b><span>${esc(x[0])}</span></div>`).join("")}</div>` +
+    (c.flex ? `<div class="note">In een flexbestand staat één rit voor één toegestane verbinding (van dit punt naar dat punt, met de tijden waarop dat kan), niet voor één rit van een voertuig.</div>` : "") + `</section>`;
+
+  h += `<section class="card"><h2>Lijnen (${c.lines.length})</h2><table><thead><tr><th>Lijn</th><th>Naam</th><th>Soort</th><th>${c.flex ? "Verbindingen" : "Ritten"}</th><th>Rijdt</th></tr></thead><tbody>`;
+  c.lines.forEach((l, i) => {
+    const badge = l.colour ? `<span class="swatch" style="background:#${esc(l.colour)};color:#${esc(l.text_colour || "000000")}">${esc(l.public_code || l.code || l.id)}</span>` : `<b>${esc(l.public_code || l.code || l.id)}</b>`;
+    const open = openLines.has(i);
+    h += `<tr class="line" data-line="${i}"><td><button type="button" class="tekstknop" aria-expanded="${open}" style="text-decoration:none">${arrow(open)}${badge}</button></td><td>${esc(l.name)}</td>
+      <td>${esc(word(l.submode) || l.mode)}</td><td>${nl(l.journeys)}</td><td>${runs(l)}</td></tr>`;
+    if (open) h += `<tr><td colspan="5">${lineDetail(l)}</td></tr>`;
+  });
+  h += `</tbody></table><div class="note">${c.flex ? "Kies een lijn voor de reserveerregels, de tijden, de punten en de toegestane verbindingen." : "Kies een lijn voor de ritten per dag en de routevarianten."}</div></section>`;
+
+  h += `<section class="card"><h2>Kaart</h2><div id="mapHolder" class="stapel"><p><button type="button" class="knop" id="mapBtn">Toon de ${c.flex ? "gebieden en haltes" : "routes en haltes"} op de kaart</button></p>
+    <div class="note">De kaartondergrond komt van OpenStreetMap en heeft internet nodig. Het bestand zelf verlaat deze computer niet.</div></div></section>`;
+
+  h += `<section class="card"><h2>Haltes (${nl(c.stops_total)})</h2><div class="bar"><div class="veld" style="flex: 0 1 480px"><label for="stopQ">Zoek een halte</label><input class="invoer" type="search" id="stopQ" placeholder="Naam, plaats of code"></div></div>
+    ${c.board ? `<div class="note">Kies een halte voor de vertrekstaat van die halte.</div>` : ""}<div id="board"></div><div class="scroll" id="stopList"></div></section>`;
+
+  if (c.vehicle_types.length) h += `<section class="card"><h2>Voertuigtypen</h2><table><thead><tr><th>Naam</th><th>Plaatsen</th><th>Rolstoel</th><th>Kinderwagen</th><th>Instap</th><th>Voorzieningen</th></tr></thead><tbody>` +
+    c.vehicle_types.map(v => `<tr><td><b>${esc(v.name || v.id)}</b><br><span class="raw">${esc([v.mode, v.fuel, v.length && v.length + " m"].filter(Boolean).join(" · "))}</span></td>
+      <td>${esc(v.seats)} zit${v.standing && v.standing !== "0" ? `, ${esc(v.standing)} sta` : ""}</td><td>${esc(v.wheelchairs)}</td><td>${esc(v.pushchairs)}</td>
+      <td>${[v.low_floor === "true" ? "lage vloer" : "", v.hoist === "true" ? "rolstoellift" : v.lift_or_ramp === "true" ? "lift of oprijplaat" : "", v.boarding_height ? `${esc(v.boarding_height.replace(".", ","))} m hoog` : ""].filter(Boolean).join(", ")}</td>
+      <td class="raw">${esc(v.facilities)}</td></tr>`).join("") + `</tbody></table></section>`;
+
+  const orgs = [...c.organisations, ...c.labels];
+  if (orgs.length) h += `<section class="card"><h2>Organisaties, merk en label</h2><table><thead><tr><th>Soort</th><th>Naam</th><th>Contact en omschrijving</th></tr></thead><tbody>` +
+    orgs.map(o => `<tr><td>${esc(o.kind)}</td><td><b>${esc(o.name || o.id)}</b> <span class="raw">${esc(o.short || "")}</span></td><td>${[esc(o.description || ""), esc(o.phone || ""), esc(o.email || ""), link(o.url)].filter(Boolean).join(" · ")}</td></tr>`).join("") + `</tbody></table></section>`;
+
+  $("tabContent").innerHTML = h;
+  $("stopQ").oninput = e => renderStops(e.target.value);
+  renderStops("");
+  $("mapBtn").onclick = showMap;
+}
+
+function renderStops(q) {
+  q = q.trim().toLowerCase();
+  const hits = content.stops.filter(s => !q || `${s.name} ${s.town} ${s.code} ${s.quay}`.toLowerCase().includes(q));
+  const rows = hits.slice(0, 200).map(s => `<tr class="${content.board ? "item stop" : ""}" data-stop="${esc(s.name)}"><td>${content.board ? `<button type="button" class="tekstknop">${esc(s.name)}</button>` : esc(s.name)}</td><td>${esc(s.town)}</td><td class="raw">${esc(s.code)}</td><td class="raw">${esc(s.quay)}</td></tr>`).join("");
+  $("stopList").innerHTML = `<table><thead><tr><th>Naam</th><th>Plaats</th><th>Code</th><th>Perron in het CHB</th></tr></thead><tbody>${rows}</tbody></table>` +
+    `<div class="note">${nl(Math.min(hits.length, 200))} van ${nl(hits.length)} getoond${content.stops.length < content.stops_total ? `; het bestand heeft er ${nl(content.stops_total)}, hier staan de eerste ${nl(content.stops.length)}` : ""}.</div>`;
+}
+
+// Vertrekstaat: alle vertrekken op één dag vanaf de haltes met deze naam (alle perrons samen).
+let board = {stop: "", date: ""};
+async function showBoard(stop, date) {
+  board = {stop, date: date || board.date || content.board.first};
+  const box = $("board");
+  box.innerHTML = `<div class="detail" role="status"><p><span class="spin" aria-hidden="true"></span>Vertrekstaat ophalen</p></div>`;
+  try {
+    const d = await (await fetch(`/api/job/${job.id}/departures?stop=${encodeURIComponent(board.stop)}&date=${board.date}`)).json();
+    const wd = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"][new Date(board.date + "T12:00:00").getDay()];
+    const rows = d.rows.map(r => `<tr><td class="ln">${esc(r.time)}</td>
+      <td>${r.colour ? `<span class="swatch" style="background:#${esc(r.colour)};color:#${esc(r.text || "000000")}">${esc(r.line)}</span>` : `<b>${esc(r.line)}</b>`}</td>
+      <td>${esc(r.to)}${r.end && r.end !== r.to ? ` <span class="raw">eindpunt ${esc(r.end)}</span>` : ""}</td><td class="raw">${esc(r.quay)}</td><td class="raw">${esc(r.journey)}</td></tr>`).join("");
+    box.innerHTML = `<div class="detail"><h3 id="boardTitle" tabindex="-1">Vertrekstaat ${esc(d.stop)}</h3>
+      <div class="bar"><div class="veld"><label for="boardDate">Dag</label><input class="invoer" type="date" id="boardDate" value="${esc(board.date)}" min="${esc(content.board.first)}" max="${esc(content.board.last)}"></div>
+      <button type="button" class="knop secundair" id="boardClose">Sluit de vertrekstaat</button></div>
+      <div class="note">${wd} · ${nl(d.rows.length)} vertrekken · ${nl(d.quays)} ${d.quays === 1 ? "perron" : "perrons"}</div>
+      ${d.rows.length ? `<div class="scroll"><table><thead><tr><th>Vertrek</th><th>Lijn</th><th>Richting</th><th>Haltecode</th><th>Ritnummer</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="note">Op deze dag vertrekt hier niets volgens dit bestand.</div>`}
+      <div class="note">Tijden uit het bestand zelf berekend: de vertrektijd van de rit plus de rijtijden en wachttijden tot deze halte. Een tijd na 24:00 hoort bij de dienstregelingsdag en valt in de nacht erna. Ritten die hier eindigen staan er niet in.</div></div>`;
+    $("boardDate").onchange = e => e.target.value && showBoard(board.stop, e.target.value);
+    $("boardClose").onclick = () => { box.innerHTML = ""; $("stopQ").focus(); };
+    box.scrollIntoView({behavior: "smooth", block: "nearest"});
+    if (!date) $("boardTitle").focus({preventScroll: true});
+  } catch (e) { box.innerHTML = `<p class="melding fout"><strong>Fout:</strong> De vertrekstaat kon niet worden opgehaald: ${esc(e)}</p>`; }
+}
+
+$("tabContent").addEventListener("click", e => {
+  const stop = e.target.closest("tr.stop");
+  if (stop) return showBoard(stop.dataset.stop);
+  const row = e.target.closest("tr.line");
+  if (!row) return;
+  const i = +row.dataset.line;
+  openLines.has(i) ? openLines.delete(i) : openLines.add(i);
+  const q = $("stopQ").value, hadMap = mapState;
+  if (hadMap) { hadMap.map.remove(); mapState = null; }
+  renderContent(); $("stopQ").value = q; renderStops(q);
+  if (hadMap) showMap();
+  refocus($("tabContent"), `tr.line[data-line="${i}"] button`);
+});
+
+function loadLeaflet() {
+  return new Promise((ok, fail) => {
+    if (window.L) return ok();
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(css);
+    const js = document.createElement("script"); js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; js.onload = ok; js.onerror = () => fail(new Error("de kaartbibliotheek kon niet worden geladen (geen internet?)"));
+    document.head.appendChild(js);
+  });
+}
+
+async function showMap() {
+  const holder = $("mapHolder");
+  holder.innerHTML = `<p role="status"><span class="spin" aria-hidden="true"></span>Kaart laden</p>`;
+  try {
+    await loadLeaflet();
+    const g = mapState ? mapState.geo : await (await fetch(`/api/job/${job.id}/geo`)).json();
+    if (!g.areas.length && !g.stops.length && !g.routes.length) { holder.innerHTML = `<div class="note">Dit bestand bevat geen gebieden en geen haltes met een positie.</div>`; return; }
+    holder.innerHTML = `<div class="bar"><div class="veld"><label for="mapLine">Lijn op de kaart</label><div class="keuze"><select class="invoer" id="mapLine"><option value="">Alle lijnen</option>${g.lines.map(c => `<option value="${esc(c[0])}">${esc(c[1])}</option>`).join("")}</select></div></div></div>
+      <div class="note" id="mapNote"></div><div id="map"></div>`;
+    const map = L.map("map", {preferCanvas: true});
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "&copy; OpenStreetMap"}).addTo(map);
+    const palette = ["#801C7F", "#0087CB", "#E95E4E", "#97BF0D", "#FF8C47", "#541253"];   // alleen huisstijlkleuren die op de kaart goed te zien zijn
+    const colourOf = name => { const k = name.replace(/\s*\(deel \d+\)$/, ""); let x = 0; for (const ch of k) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return palette[x % palette.length]; };
+    const group = L.layerGroup().addTo(map), dots = L.layerGroup(), tracks = L.layerGroup().addTo(map);
+    const layers = {};
+    if (g.areas.length) layers["Gebieden"] = group;
+    if (g.routes.length) layers["Routes"] = tracks;
+    layers["Haltes"] = dots;
+    L.control.layers(null, layers, {collapsed: false}).addTo(map);
+    if (!g.areas.length && !g.routes.length) dots.addTo(map);
+    const draw = line => {
+      group.clearLayers(); dots.clearLayers(); tracks.clearLayers();
+      const keep = f => !line || f.properties.lines.includes(line);
+      const areas = g.areas.filter(keep), stops = g.stops.filter(keep), routes = g.routes.filter(keep);
+      const lines = L.geoJSON(routes, {style: f => ({color: f.properties.colour ? "#" + f.properties.colour : colourOf(f.properties.name), weight: line ? 4 : 2.5, opacity: 0.85}),
+        onEachFeature: (f, l) => l.bindPopup(`<b>Lijn ${esc(f.properties.name)}</b>`)}).addTo(tracks);
+      const layer = L.geoJSON(areas, {style: f => ({color: colourOf(f.properties.name), weight: 2, fillOpacity: 0.22}),
+        onEachFeature: (f, l) => l.bindPopup(`<b>${esc(f.properties.name)}</b><br>${f.properties.holes} uitgesneden stukken<br>lijnen: ${esc(f.properties.lines.join(", ") || "geen")}`)}).addTo(group);
+      const pts = L.geoJSON(stops, {pointToLayer: (f, ll) => L.circleMarker(ll, {radius: 3.5, color: "#000", weight: 1.5, fillColor: "#fff", fillOpacity: 1}),
+        onEachFeature: (f, l) => l.bindPopup(`<b>${esc(f.properties.name)}</b><br>${esc(f.properties.code)}<br>lijnen: ${esc(f.properties.lines.join(", ") || "geen")}`)}).addTo(dots);
+      const b = (areas.length ? layer : routes.length ? lines : pts).getBounds();
+      if (b.isValid()) map.fitBounds(b);
+      if (line && !map.hasLayer(dots)) dots.addTo(map);          // one line chosen: show its stops too
+      $("mapNote").textContent = [areas.length ? `${nl(areas.length)} gebieden` : "", routes.length ? `${nl(routes.length)} ${routes.length === 1 ? "lijn" : "lijnen"}` : "", `${nl(stops.length)} haltes`].filter(Boolean).join(", ") + ". Kies een vlak, lijn of stip voor de naam.";
+    };
+    draw("");
+    $("mapLine").onchange = e => draw(e.target.value);
+    mapState = {map, geo: g};
+  } catch (e) { holder.innerHTML = `<p class="melding fout"><strong>Fout:</strong> De kaart kon niet worden getoond: ${esc(e.message || e)}</p>`; }
+}
+
+$("sev").onclick = e => { const b = e.target.closest("button"); if (!b) return; state.sev = b.dataset.sev; pressed($("sev"), x => x === b); renderGroups(); };
+$("cat").onchange = e => { state.cat = e.target.value; renderGroups(); };
+$("type").onchange = e => { state.type = e.target.value; renderGroups(); };
+let timer; $("q").oninput = e => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value.trim(); renderGroups(); }, 200); };
+</script>
+</body>
+</html>

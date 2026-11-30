@@ -1,0 +1,10 @@
+services:
+  validator:
+    build: .
+    ports:
+      - "127.0.0.1:8766:8766"       # alleen bereikbaar vanaf deze computer
+    volumes:
+      - centraal:/app/schematron/centraal       # de opgehaalde lijsten blijven bewaard, ook zonder internet bij een volgende start
+      # - ./validator.toml:/app/validator.toml:ro     # eigen instellingen zonder de image opnieuw te bouwen
+volumes:
+  centraal:

@@ -1,0 +1,58 @@
+# Instellingen van de NeTEx-validator.
+#
+# De regels zelf staan in schematron/ en hebben daar hun standaard: de ernst, de melding en de oplossing. In dit bestand
+# zet je alleen wat je anders wilt. Welke regels er zijn, met hun id: docs/regels.md.
+#
+# Controleer dit bestand na een wijziging met:   .venv/bin/python schematron/tools/settings.py
+# en start de webpagina daarna opnieuw.
+
+[server]
+adres = "127.0.0.1"                 # alleen deze computer; in Docker is het 0.0.0.0 (zie Dockerfile)
+poort = 8766
+max_meldingen_per_regel = 1000      # zoveel meldingen per regel toont de pagina; de CSV bevat ze allemaal
+bewaar_uploads = 5                  # zoveel gecontroleerde bestanden blijven bewaard tot de pagina stopt
+# de CEN XSD voor stap 2; een pad vanaf de map van de repository of een volledig pad
+cen_xsd = "reference/xsd-cen/NeTEx-2.0.0/xsd/NeTEx_publication-NoConstraint.xsd"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Regels: [regels."<id>"] met een of meer van deze drie instellingen.
+#
+#   ernst     = "fout" | "waarschuwing" | "informatie" | "uit"
+#               Een fout keurt het bestand af. "uit" laat de meldingen van de regel weg.
+#   melding   = "..."   De tekst van de melding. {melding} wordt de oorspronkelijke tekst, met de waarden uit het bestand.
+#   oplossing = "..."   De aanwijzing hoe de melding te verhelpen is.
+#
+# Het id is dat van één regel ("NL.haltekoppeling.aanwezig"), van een soort regels uit de XSD ("opl.waarde", zie docs/regels.md) of een
+# patroon met * ("FLEX.*", "NL.frames.*"). Het id van de regel zelf gaat voor een soort, een soort voor een patroon; van
+# twee patronen die passen wint het laatste in dit bestand.
+#
+# Voorbeelden:
+#
+#   [regels."NL.haltekoppeling.aanwezig"]
+#   ernst = "waarschuwing"
+#
+#   [regels."NL.lijn.vetag.aanwezig"]
+#   ernst = "uit"
+#
+#   [regels."NL941.*"]
+#   ernst = "informatie"
+#
+#   [regels."NL.lijn.publiccode"]
+#   melding = "{melding}. Bij ons is dit het lijnnummer uit het planpakket."
+#   oplossing = "Vul in het planpakket het veld Lijnnummer en exporteer opnieuw."
+# ---------------------------------------------------------------------------------------------------------------------
+
+# De regels die BISON zelf publiceert (schematron/bison/) hebben geen ernst. BISON noemt ze nog niet definitief, daarom
+# tellen ze hier als waarschuwing. Zonder deze instelling zijn het fouten.
+[regels."BISON.*"]
+ernst = "waarschuwing"
+
+# De controles die geen Schematron-regel zijn (de pagina doet ze zelf) hebben hier hun oplossing.
+[regels."XML.welgevormd"]
+oplossing = "Herstel de XML op de genoemde regel (een tag die niet wordt gesloten, een los teken) en exporteer het bestand opnieuw."
+
+[regels."PROFIEL.versie"]
+oplossing = "Zet in de TypeOfFrameRef van het CompositeFrame de versie van het NL-profiel, of kies de versie bij het uploaden."
+
+[regels."CEN.*"]
+oplossing = "Vergelijk dit element met de CEN XSD: het staat op een plek of in een volgorde die NeTEx zelf niet toestaat, of de waarde past niet bij het type."

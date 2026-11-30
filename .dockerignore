@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+reference
+out
+schematron/centraal
+schematron/*.xsl
+.vscode
+.playwright-mcp
