@@ -31,10 +31,10 @@
     <sch:diagnostic id="FLEX.GML.posList.A">Schrijf het pad als een even aantal getallen met spaties ertussen: per punt eerst de breedtegraad, dan de lengtegraad.</sch:diagnostic>
     <sch:diagnostic id="FLEX.GML.posList.volgorde">Zet per punt de breedtegraad (rond 51 tot 53) vooraan en de lengtegraad (rond 3 tot 7) erachter.</sch:diagnostic>
     <sch:diagnostic id="FLEX.Algemeen.Elementidentificatie.A.version">Gebruik een geheel getal als versie, bijvoorbeeld het volgnummer of de datum van de export.</sch:diagnostic>
-    <sch:diagnostic id="RDZ.flex.zelfde-punt">Laat het ritpatroon verwijzen naar het ScheduledStopPoint van het flexgebied, of gebruik twee verschillende haltes.</sch:diagnostic>
-    <sch:diagnostic id="RDZ.flex.hele-dag">Voeg een Timeband met de begin- en eindtijd van de dienst toe, tenzij de dienst echt dag en nacht rijdt.</sch:diagnostic>
-    <sch:diagnostic id="RDZ.flex.reserveren">Neem bij de lijn een BookingArrangement op met hoe en wanneer de reiziger reserveert.</sch:diagnostic>
-    <sch:diagnostic id="RDZ.flex.reserveertekst">Vul BookingNote met een korte tekst voor de reiziger, bijvoorbeeld hoe en waar te reserveren.</sch:diagnostic>
-    <sch:diagnostic id="RDZ.flex.reserveerlink">Vul BookingUrl met de pagina of app waar de reiziger kan reserveren.</sch:diagnostic>
+    <sch:diagnostic id="FLEX.aanvullend.zelfde-punt">Laat het ritpatroon verwijzen naar het ScheduledStopPoint van het flexgebied, of gebruik twee verschillende haltes.</sch:diagnostic>
+    <sch:diagnostic id="FLEX.aanvullend.hele-dag">Voeg een Timeband met de begin- en eindtijd van de dienst toe, tenzij de dienst echt dag en nacht rijdt.</sch:diagnostic>
+    <sch:diagnostic id="FLEX.aanvullend.reserveren">Neem bij de lijn een BookingArrangement op met hoe en wanneer de reiziger reserveert.</sch:diagnostic>
+    <sch:diagnostic id="FLEX.aanvullend.reserveertekst">Vul BookingNote met een korte tekst voor de reiziger, bijvoorbeeld hoe en waar te reserveren.</sch:diagnostic>
+    <sch:diagnostic id="FLEX.aanvullend.reserveerlink">Vul BookingUrl met de pagina of app waar de reiziger kan reserveren.</sch:diagnostic>
   </sch:diagnostics>
 </sch:schema>

@@ -45,7 +45,7 @@
     <sch:diagnostic id="NL.lijngroep.lid">Neem de Line op als lid van een GroupOfLines.</sch:diagnostic>
     <sch:diagnostic id="NL.lijngroep.verwijzing">Verwijder de verwijzing uit de GroupOfLines of neem de lijn op in het bestand.</sch:diagnostic>
     <sch:diagnostic id="NL.lijn.concessiegebied">Verwijs in de ResponsibilitySet naar de TransportAdministrativeZone uit de DOVA-lijst en haal de eigen definitie uit het bestand.</sch:diagnostic>
-    <sch:diagnostic id="NL.id.formaat">Schrijf het id als &lt;land>:&lt;codespace>:&lt;objecttype>:&lt;eigen deel>, bijvoorbeeld NL:RDZ:Line:BP01.</sch:diagnostic>
+    <sch:diagnostic id="NL.id.formaat">Schrijf het id als &lt;land>:&lt;codespace>:&lt;objecttype>:&lt;eigen deel>, bijvoorbeeld NL:ABC:Line:12.</sch:diagnostic>
     <sch:diagnostic id="NL.id.land">Laat het id met NL: beginnen.</sch:diagnostic>
     <sch:diagnostic id="NL.id.objecttype">Gebruik de elementnaam als derde deel van het id.</sch:diagnostic>
     <sch:diagnostic id="NL.rijtijden.aantal">Geef het TimeDemandType een rijtijd voor elke TimingLink van het ritpatroon, en niet meer dan dat.</sch:diagnostic>

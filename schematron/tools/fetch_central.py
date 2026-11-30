@@ -7,7 +7,6 @@ A download that fails (no internet) leaves the files of the last time in place; 
 from __future__ import annotations
 
 import gzip
-import json
 import re
 import sys
 import urllib.request
@@ -72,7 +71,6 @@ def merge() -> None:
         root.append(doc)
     # CHB stop places and quays as bare NeTEx elements, so that references to them can be resolved
     exports = sorted(OUT.glob("ExportCHB_*.xml.gz"))
-    chb = OUT / "chb.json"          # from before the CHB export was downloaded here: used when there is no export
     if exports:
         site = etree.SubElement(root, f"{{{NETEX}}}SiteFrame", bron="CHB " + exports[-1].name)
         with gzip.open(exports[-1], "rb") as f:
@@ -82,13 +80,6 @@ def merge() -> None:
                     etree.SubElement(sp, f"{{{NETEX}}}Quay", version="any",
                                      id=q.findtext(f"{CHB_NS}quaycode") or "NL:CHB:Quay:" + q.findtext(f"{CHB_NS}ID").rsplit(":", 1)[-1])
                 place.clear()
-    elif chb.exists():
-        site = etree.SubElement(root, f"{{{NETEX}}}SiteFrame", bron="CHB " + json.loads(chb.read_text(encoding="utf-8")).get("source", ""))
-        places = json.loads(chb.read_text(encoding="utf-8"))["places"]
-        for p in places:
-            sp = etree.SubElement(site, f"{{{NETEX}}}StopPlace", id=f"NL:CHB:StopPlace:{p['id']}" if not str(p["id"]).startswith("NL:") else p["id"], version="any")
-            for q in p["quays"]:
-                etree.SubElement(sp, f"{{{NETEX}}}Quay", id=q.get("quaycode") or f"NL:CHB:Quay:{q['code']}", version="any")
     etree.ElementTree(root).write(str(OUT / "centraal.xml"), encoding="utf-8", xml_declaration=True)
     print(f"centraal.xml: {len(root)} bronnen, {(OUT / 'centraal.xml').stat().st_size // 1024} kB", file=sys.stderr)
 

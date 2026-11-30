@@ -64,11 +64,11 @@ Gemaakt door `schematron/tools/settings.py --markdown`; niet met de hand wijzige
 
 | Regel | Ernst | Melding | Oplossing |
 |---|---|---|---|
-| `RDZ.flex.zelfde-punt` | waarschuwing | ritpatroon … gaat van … naar hetzelfde punt, maar dat punt is geen flexgebied (er is geen FlexibleStopAssignment voor) | Laat het ritpatroon verwijzen naar het ScheduledStopPoint van het flexgebied, of gebruik twee verschillende haltes. |
-| `RDZ.flex.hele-dag` | waarschuwing | AvailabilityCondition … heeft geen Timeband en hoort bij een rit zonder vertrektijd: de flexdienst geldt dan de hele dag (24 uur) | Voeg een Timeband met de begin- en eindtijd van de dienst toe, tenzij de dienst echt dag en nacht rijdt. |
-| `RDZ.flex.reserveren` | waarschuwing | Line … heeft flexritten maar geen bookingArrangements | Neem bij de lijn een BookingArrangement op met hoe en wanneer de reiziger reserveert. |
-| `RDZ.flex.reserveertekst` | waarschuwing | Line … heeft geen BookingNote; 9292 toont die tekst bij het reisadvies | Vul BookingNote met een korte tekst voor de reiziger, bijvoorbeeld hoe en waar te reserveren. |
-| `RDZ.flex.reserveerlink` | waarschuwing | Line … heeft geen BookingUrl en geen Url bij het BookingContact; een reisplanner kan de reiziger dan niet doorverwijzen | Vul BookingUrl met de pagina of app waar de reiziger kan reserveren. |
+| `FLEX.aanvullend.zelfde-punt` | waarschuwing | ritpatroon … gaat van … naar hetzelfde punt, maar dat punt is geen flexgebied (er is geen FlexibleStopAssignment voor) | Laat het ritpatroon verwijzen naar het ScheduledStopPoint van het flexgebied, of gebruik twee verschillende haltes. |
+| `FLEX.aanvullend.hele-dag` | waarschuwing | AvailabilityCondition … heeft geen Timeband en hoort bij een rit zonder vertrektijd: de flexdienst geldt dan de hele dag (24 uur) | Voeg een Timeband met de begin- en eindtijd van de dienst toe, tenzij de dienst echt dag en nacht rijdt. |
+| `FLEX.aanvullend.reserveren` | waarschuwing | Line … heeft flexritten maar geen bookingArrangements | Neem bij de lijn een BookingArrangement op met hoe en wanneer de reiziger reserveert. |
+| `FLEX.aanvullend.reserveertekst` | waarschuwing | Line … heeft geen BookingNote; 9292 toont die tekst bij het reisadvies | Vul BookingNote met een korte tekst voor de reiziger, bijvoorbeeld hoe en waar te reserveren. |
+| `FLEX.aanvullend.reserveerlink` | waarschuwing | Line … heeft geen BookingUrl en geen Url bij het BookingContact; een reisplanner kan de reiziger dan niet doorverwijzen | Vul BookingUrl met de pagina of app waar de reiziger kan reserveren. |
 
 ## Regels: flex-coordinaten
 
@@ -180,7 +180,7 @@ Gemaakt door `schematron/tools/settings.py --markdown`; niet met de hand wijzige
 
 | Regel | Ernst | Melding | Oplossing |
 |---|---|---|---|
-| `NL.id.formaat` | fout | het id '…' van &lt;element> volgt niet NL:&lt;Codespace>:&lt;ObjectType>:&lt;Waarde> | Schrijf het id als &lt;land>:&lt;codespace>:&lt;objecttype>:&lt;eigen deel>, bijvoorbeeld NL:RDZ:Line:BP01. |
+| `NL.id.formaat` | fout | het id '…' van &lt;element> volgt niet NL:&lt;Codespace>:&lt;ObjectType>:&lt;Waarde> | Schrijf het id als &lt;land>:&lt;codespace>:&lt;objecttype>:&lt;eigen deel>, bijvoorbeeld NL:ABC:Line:12. |
 | `NL.id.land` | fout | het id '…' van &lt;element> moet met NL: beginnen | Laat het id met NL: beginnen. |
 | `NL.id.objecttype` | waarschuwing | het objecttype in het id '…' is niet gelijk aan de elementnaam &lt;element> | Gebruik de elementnaam als derde deel van het id. |
 

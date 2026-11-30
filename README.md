@@ -3,8 +3,6 @@
 Checks a NeTEx file of the Dutch profile (NeTEx-NL 9.3.0, 9.4.0 and the 9.4.1 draft) and shows what is in it. A web page
 on your own computer: the file never leaves it.
 
-Split off from the repository `netex-flex` on 2026-11-29; the history before that date is there.
-
 ## What it does
 
 **Validation**, in this order:
