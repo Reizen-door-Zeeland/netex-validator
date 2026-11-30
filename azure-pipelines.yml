@@ -1,0 +1,30 @@
+# Zet elke commit op main door naar de repository op GitHub (github.com/Reizen-door-Zeeland/netex-validator).
+# Azure DevOps is de bron: wijzig de code hier, niet op GitHub. Loopt GitHub voor (iemand heeft daar iets gemerged), dan
+# mislukt deze pipeline en moet die wijziging eerst hier worden overgenomen.
+#
+# Nodig in Azure DevOps: onder Pipelines > Library > Secure files het bestand netex-validator-github-deploy, de privésleutel
+# van de deploy key "Azure DevOps sync" van de GitHub-repository.
+trigger:
+  branches:
+    include: [main]
+  tags:
+    include: ['*']
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    fetchDepth: 0
+  - task: InstallSSHKey@0
+    displayName: Sleutel voor GitHub
+    inputs:
+      knownHostsEntry: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+      sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPyw6or7iEowVUaGrnFWjvaPrItdVJniPHv0ka31qdER azure-devops-sync netex-validator
+      sshKeySecureFile: netex-validator-github-deploy
+  - script: |
+      set -e
+      git push git@github.com:Reizen-door-Zeeland/netex-validator.git HEAD:refs/heads/main
+      git push git@github.com:Reizen-door-Zeeland/netex-validator.git --tags
+    displayName: Naar GitHub
