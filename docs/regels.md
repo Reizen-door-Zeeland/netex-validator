@@ -12,10 +12,6 @@ Gemaakt door `schematron/tools/settings.py --markdown`; niet met de hand wijzige
 | `NL941.ovtoets.factor` | waarschuwing | Line …: de factor van de ov-toets is …; bij 1 of lager sluit de toets niets uit | Gebruik een factor boven 1 (bijvoorbeeld 2.5: het ov duurt minstens 2,5 keer zo lang) of laat het element weg. |
 | `NL941.ovtoets.verschil` | waarschuwing | Line …: het minimale tijdsverschil met het ov (…) is geen duur groter dan nul | Schrijf de duur als bijvoorbeeld PT30M. |
 | `NL941.ovtoets.venster` | waarschuwing | Line …: het venster zonder ov (…) is geen duur tussen nul en 24 uur | Schrijf het venster als duur, bijvoorbeeld PT60M. |
-| `NL941.lijntype.haltes` | waarschuwing | Line … heeft FlexibleLineType fixedStopAreaWide (alleen van halte naar halte), maar heeft ook ritten in een vrij gebied | Gebruik mixedFlexible als de lijn zowel haltes als vrije gebieden bedient. |
-| `NL941.lijntype.gebieden` | waarschuwing | Line … heeft FlexibleLineType … (alleen vrije gebieden), maar heeft ook ritten langs haltes | Gebruik mixedFlexible als de lijn zowel haltes als vrije gebieden bedient, of fixedStopAreaWide als er alleen haltes zijn. |
-| `NL941.lijntype.gemengd` | waarschuwing | Line … heeft FlexibleLineType mixedFlexible, maar de ritten gebruiken maar één soort gebied | Gebruik fixedStopAreaWide (alleen haltes) of freeAreaAreaWide (alleen vrije gebieden). |
-| `NL941.lijntype.vast` | waarschuwing | Line … heeft FlexibleLineType fixed, maar heeft ritten in een flexgebied | Kies de waarde die bij de flexritten van de lijn past, of laat FlexibleLineType weg. |
 | `NL941.toegang.tegenstrijdig` | waarschuwing | AccessibilityAssessment …: MobilityImpairedAccess (…) en WheelchairAccess (…) spreken elkaar tegen | Zet MobilityImpairedAccess en WheelchairAccess op waarden die bij elkaar passen. |
 | `NL941.lift.tegenstrijdig` | waarschuwing | VehicleType … heeft een rolstoellift (HasHoist) maar HasLiftOrRamp staat op false | Zet HasLiftOrRamp op true als het voertuig een rolstoellift heeft. |
 
@@ -244,9 +240,9 @@ een regel met zijn eigen id. De volledige lijst geeft `settings.py --csv`.
 
 | Soort | Regels | Ernst | Voorbeeld | Melding van het voorbeeld | Oplossing |
 |---|---|---|---|---|---|
+| `opl.attr.vast` | 36 | fout | `XSD.publicationDelivery.attr.version.vast` | attribuut version van &lt;element> moet de vaste waarde 'ntx:1.1' hebben | Geef het attribuut de genoemde vaste waarde of laat het weg. |
 | `opl.attr` | 249 | fout | `XSD.VersionOfObjectRefStructure-with-class.attr` | &lt;element> heeft een attribuut dat hier niet is toegestaan: … | Verwijder het attribuut, of schrijf de naam zoals het profiel hem kent (let op hoofdletters). |
 | `opl.attr.verplicht` | 193 | fout | `XSD.VersionOfObjectRefStructure-with-class.attr.version` | &lt;element> mist het verplichte attribuut version | Voeg het genoemde attribuut toe aan dit element. |
-| `opl.attr.vast` | 36 | fout | `XSD.TypeOfFrameRefStructure-composite.attr.version.vast` | attribuut version van &lt;element> moet de vaste waarde '9.3.0' hebben | Geef het attribuut de genoemde vaste waarde of laat het weg. |
 | `opl.attr.waarde` | 112 | fout | `XSD.MultilingualString.attr.lang.waarde` | attribuut lang van &lt;element> moet van het type xs:language zijn (gevonden: '…') | Geef het attribuut een waarde die past bij het genoemde type of in de genoemde lijst staat. |
 | `opl.kind` | 179 | informatie | `XSD.members.kind` | &lt;element> bevat een element dat niet in het NL-profiel zit; afnemers van het profiel negeren het: … | Geen actie nodig. Wil je een bestand dat precies het NL-profiel volgt, laat het element dan weg uit de export. |
 | `opl.min` | 259 | fout | `XSD.members.min.RoutePointRef` | &lt;element> mist het verplichte element RoutePointRef | Voeg het genoemde element toe aan dit object, op de plek die het profiel voorschrijft. |

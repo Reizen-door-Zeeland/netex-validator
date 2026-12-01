@@ -27,7 +27,6 @@ CASTABLE = {"integer", "nonNegativeInteger", "positiveInteger", "int", "long", "
             "dateTime", "date", "time", "duration", "gYear", "anyURI", "NMTOKEN", "language", "Name", "NCName", "ID", "token"}
 STRINGLIKE = {"string", "normalizedString", "anySimpleType", "anyType"}
 
-
 def q(tag: str) -> str:
     return f"{{{XS}}}{tag}"
 
@@ -462,12 +461,7 @@ class Generator:
             what = f"attribuut {name} van {el}"
             if at["use"] == "required":
                 a.append((f"attr.{name}", f"exists(@{name})", f"{el} mist het verplichte attribuut {name}"))
-            if at["fixed"] is not None and name == "versionRef" and at["fixed"] == "9.4.0":
-                # The 9.4.1 draft XSD asks for versionRef on TypeOfFrameRef but still fixes the value 9.4.0, while the main
-                # document 9.4.1.2 says versionRef="9.4.1": an error in the XSD (on the list for DOVA, 2026-11-29). Both pass.
-                a.append((f"attr.{name}.vast", f"empty(@{name}) or @{name} = ('9.4.0', '9.4.1')",
-                          f"{what} moet '9.4.1' zijn (hoofddocument 9.4.1.2) of '9.4.0' (het concept-XSD)"))
-            elif at["fixed"] is not None:
+            if at["fixed"] is not None:
                 a.append((f"attr.{name}.vast", f"empty(@{name}) or @{name} = {xp_str(at['fixed'])}", f"{what} moet de vaste waarde '{at['fixed']}' hebben"))
             for t, msg in self.simple_checks(at["inline"] if at["inline"] is not None else at["type"], f"@{name}", what):
                 a.append((f"attr.{name}.waarde", f"empty(@{name}) or ({t})", msg))

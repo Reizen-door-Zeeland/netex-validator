@@ -237,7 +237,7 @@ class Worker(threading.Thread):
 
         frame_ref = next((e for e in root.iter("{*}TypeOfFrameRef") if e.get("version") or e.get("versionRef")), None)
         found = (frame_ref.get("version") or frame_ref.get("versionRef")) if frame_ref is not None else None
-        # versionRef on the TypeOfFrameRef is the 9.4.1 way of writing, whatever value it holds (the draft XSD still fixes it to 9.4.0)
+        # versionRef on the TypeOfFrameRef is the 9.4.1 way of writing
         auto = "9.4.1-draft" if frame_ref is not None and frame_ref.get("versionRef") else FRAME_VERSION.get(found or "")
         version = job["version"] if job["version"] in VERSIONS else auto
         job["found_version"] = found or ""
@@ -253,7 +253,9 @@ class Worker(threading.Thread):
                 steps.append({"name": "CEN XSD", "state": "overgeslagen", "seconds": 0, "note": self.cen_error or "schema niet geladen"})
             else:
                 self.cen.validate(tree)
-                log = list(self.cen.error_log)
+                # without the key constraints: a reference to a central object (BISON codespace, CHB quay) has no target in
+                # the file. libxml2 only checks them once the structure is valid, so they show up in an otherwise clean file.
+                log = [e for e in self.cen.error_log if "_IDC" not in e.type_name]
                 sevs = []
                 for e in log:
                     el = None

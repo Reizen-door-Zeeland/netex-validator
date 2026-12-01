@@ -11,7 +11,6 @@
     <sch:rule context="/netex:PublicationDelivery">
       <sch:assert id="XSD.publicationDelivery.attr" diagnostics="opl.attr" test="empty(@*[not(local-name() = ('version')) and not(namespace-uri() = ('http://www.w3.org/2001/XMLSchema-instance', 'http://www.w3.org/XML/1998/namespace'))])"><sch:name/> heeft een attribuut dat hier niet is toegestaan: <sch:value-of select="name(@*[not(local-name() = ('version')) and not(namespace-uri() = ('http://www.w3.org/2001/XMLSchema-instance', 'http://www.w3.org/XML/1998/namespace'))][1])"/></sch:assert>
       <sch:assert id="XSD.publicationDelivery.attr.version" diagnostics="opl.attr.verplicht" test="exists(@version)"><sch:name/> mist het verplichte attribuut version</sch:assert>
-      <sch:assert id="XSD.publicationDelivery.attr.version.vast" diagnostics="opl.attr.vast" test="empty(@version) or @version = 'ntx:1.1'">attribuut version van <sch:name/> moet de vaste waarde 'ntx:1.1' hebben</sch:assert>
       <sch:assert id="XSD.publicationDelivery.attr.version.waarde" diagnostics="opl.attr.waarde" test="empty(@version) or (normalize-space(@version) castable as xs:NMTOKEN)">attribuut version van <sch:name/> moet van het type xs:NMTOKEN zijn (gevonden: '<sch:value-of select="@version"/>')</sch:assert>
     </sch:rule>
     <sch:rule context="netex:Authority/netex:Description">

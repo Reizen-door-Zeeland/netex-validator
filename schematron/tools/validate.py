@@ -24,7 +24,7 @@ def version_of(path: Path) -> str:
     m = re.search(r"<(?:\w+:)?TypeOfFrameRef\b[^>]*\bversion(Ref)?=\"([\d.]+)\"", head)
     if not m:
         return "?"
-    return "9.4.1" if m.group(1) else m.group(2)      # versionRef on the TypeOfFrameRef is the 9.4.1 way of writing (the draft XSD still fixes it to 9.4.0)
+    return "9.4.1" if m.group(1) else m.group(2)      # versionRef on the TypeOfFrameRef is the 9.4.1 way of writing
 
 
 def main() -> None:

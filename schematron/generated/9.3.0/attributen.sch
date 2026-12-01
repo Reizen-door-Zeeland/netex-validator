@@ -4,6 +4,9 @@
      Bereik: 9.3.0 (alleen wat afwijkt van de gemeenschappelijke regels). Geen zelfstandig schema: gebruik schematron/nl-<versie>.sch. -->
 <sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" queryBinding="xslt2">
   <sch:pattern id="XSD.attributen.9_3_0">
+    <sch:rule context="/netex:PublicationDelivery">
+      <sch:assert id="XSD.publicationDelivery.attr.version.vast" diagnostics="opl.attr.vast" test="empty(@version) or @version = 'ntx:1.1'">attribuut version van <sch:name/> moet de vaste waarde 'ntx:1.1' hebben</sch:assert>
+    </sch:rule>
     <sch:rule context="netex:Block/netex:EndPointRef">
       <sch:assert id="XSD.VersionOfObjectRefStructure-with-class.attr" diagnostics="opl.attr" test="empty(@*[not(local-name() = ('nameOfRefClass', 'version', 'ref')) and not(namespace-uri() = ('http://www.w3.org/2001/XMLSchema-instance', 'http://www.w3.org/XML/1998/namespace'))])"><sch:name/> heeft een attribuut dat hier niet is toegestaan: <sch:value-of select="name(@*[not(local-name() = ('nameOfRefClass', 'version', 'ref')) and not(namespace-uri() = ('http://www.w3.org/2001/XMLSchema-instance', 'http://www.w3.org/XML/1998/namespace'))][1])"/></sch:assert>
       <sch:assert id="XSD.VersionOfObjectRefStructure-with-class.attr.version" diagnostics="opl.attr.verplicht" test="exists(@version)"><sch:name/> mist het verplichte attribuut version</sch:assert>
