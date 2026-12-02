@@ -15,6 +15,7 @@
   <sch:extends href="regels/gemeenschappelijk/_basis.sch"/>
   <sch:extends href="regels/gemeenschappelijk/_oplossingen-flex.sch"/>
   <sch:extends href="regels/gemeenschappelijk/_oplossingen.sch"/>
+  <sch:extends href="regels/9.4.1-draft/_oplossingen-cen-verouderd.sch"/>
   <sch:extends href="regels/9.4.1-draft/_oplossingen.sch"/>
   <!-- regels uit de NL XSD -->
   <sch:extends href="generated/gemeenschappelijk/structuur.sch"/>
@@ -39,11 +40,13 @@
   <sch:include href="regels/gemeenschappelijk/geldigheid.sch"/>
   <sch:include href="regels/gemeenschappelijk/haltes.sch"/>
   <sch:include href="regels/gemeenschappelijk/lijnen.sch"/>
+  <sch:include href="regels/gemeenschappelijk/loket.sch"/>
   <sch:include href="regels/gemeenschappelijk/naamgeving.sch"/>
   <sch:include href="regels/gemeenschappelijk/ritten.sch"/>
   <sch:include href="regels/gemeenschappelijk/routes.sch"/>
   <sch:include href="regels/gemeenschappelijk/tijden.sch"/>
   <sch:include href="regels/gemeenschappelijk/voorgedefinieerd.sch"/>
+  <sch:include href="regels/9.4.1-draft/cen-verouderd.sch"/>
   <sch:include href="regels/9.4.1-draft/flex-lijnparameters.sch"/>
   <sch:include href="regels/9.4.1-draft/versies.sch"/>
   <sch:include href="regels/9.4.1-draft/verwijzingen.sch"/>

@@ -63,5 +63,10 @@
     <sch:diagnostic id="NL.voorgedefinieerd.centraal">Haal de eigen definitie uit het bestand en verwijs naar de waarde uit de centrale lijst van BISON of DOVA.</sch:diagnostic>
     <sch:diagnostic id="NL.bestandsnaam.opbouw">Noem het bestand NeTEx_&lt;domein&gt;_&lt;partitie&gt;_&lt;publicatiedatum&gt;_&lt;ingangsdatum&gt;.xml.gz, met datums als jjjjmmdd. Zonder partities vul je bij partitie opnieuw het domein in.</sch:diagnostic>
     <sch:diagnostic id="NL.bestandsnaam.ingangsdatum">Zet in de bestandsnaam de FromDate uit ValidBetween van het CompositeFrame.</sch:diagnostic>
+    <sch:diagnostic id="LOKET.telefoon.e164">Schrijf het nummer met landcode en zonder spaties, streepjes of haakjes, bijvoorbeeld +31881234567.</sch:diagnostic>
+    <sch:diagnostic id="LOKET.capaciteit.som">Controleer de aantallen. Kunnen niet alle plaatsen tegelijk bezet zijn (een rolstoel neemt zitplaatsen in), dan kan het profiel dat niet uitdrukken: leg de keuze uit aan de afnemer of zet deze regel uit.</sch:diagnostic>
+    <sch:diagnostic id="LOKET.geldigheid.vooruit">Lever een dienstregeling die minstens vier weken vooruit loopt.</sch:diagnostic>
+    <sch:diagnostic id="LOKET.coordinaat.nullen">Schrijf een coördinaat met de decimalen die de bron geeft, zonder nullen erachter: extra nullen wekken de indruk van een nauwkeurigheid die er niet is.</sch:diagnostic>
+    <sch:diagnostic id="LOKET.monitored.dubbel">Laat Monitored weg bij de rit: de waarde van de lijn geldt voor al haar ritten (profieldocument par. 4.9). Zet het alleen op een rit die afwijkt van de lijn.</sch:diagnostic>
   </sch:diagnostics>
 </sch:schema>

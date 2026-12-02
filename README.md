@@ -74,6 +74,7 @@ Restart the web page after a change. A rule id in the settings that fits no rule
 
 ## Maintaining the rules
 
+- `schematron/tools/cen_verouderd.py <CEN xsd dir> 9.4.1-draft` reads what the CEN XSD marks as deprecated in its documentation and writes the information rules `CEN.verouderd.*` (`regels/9.4.1-draft/cen-verouderd.sch`); run `xsd2sch.py` after it.
 - `schematron/tools/xsd2sch.py` regenerates `schematron/generated/` and the entry files `nl-<version>.sch` from the NL XSD.
 - Hand-written rules: one pattern per file in `schematron/regels/<version or gemeenschappelijk>/`; the fix text of a rule
   is a diagnostic with the same id in `_oplossingen*.sch` and its severity is the `role` (`ERROR`, `WARNING`, `INFO`).

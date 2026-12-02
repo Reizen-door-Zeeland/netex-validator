@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GEGENEREERD door schematron/tools/cen_verouderd.py uit de documentatie in de CEN XSD (NeTEx-2.0.0); niet met de hand wijzigen.
+     Wat de CEN XSD als verouderd (DEPRECATED, of -v2.0 bij het attribuut order) markeert. Altijd informatie: het bestand blijft
+     geldig. Per verouderd onderdeel hooguit één melding per bestand. De oplossing is de tekst uit de CEN XSD (Engels). -->
+<sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron" queryBinding="xslt2">
+  <sch:diagnostics>
+    <sch:diagnostic id="CEN.verouderd.AccousticAnnouncements">De CEN XSD zegt: DEPRECATED - Spelling correction renamed to audio announcements. THis value will be dropped at - so</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.AcousticAnnouncements">De CEN XSD zegt: DEPRECATED - Renamed to AudioAnnouncements for consistency. Old value kept for backwards compatibility - will be dropped in future release.</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.BaselineVersionFrameRef">De CEN XSD zegt: DEPRECATED: Prerequisite Baseline VERSION FRAME that all objects in this VERSION require. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.BookWhen">De CEN XSD zegt: Deprecated group for a BOOKING ARRANGEMENT</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.BookingAccess">De CEN XSD zegt: Deprecated group for a BOOKING ARRANGEMENT</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.BookingArrangements">De CEN XSD zegt: Booking Arrangements for stop if different from those for SERVICE JOURNEY. DEPRECATED: use bookingArrangements instead</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.BookingContact">De CEN XSD zegt: Deprecated group for a BOOKING ARRANGEMENT</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.BookingMethods">De CEN XSD zegt: Deprecated group for a BOOKING ARRANGEMENT</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.BookingNote">De CEN XSD zegt: Deprecated group for a BOOKING ARRANGEMENT</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.BookingUrl">De CEN XSD zegt: Deprecated group for a BOOKING ARRANGEMENT</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.BuyWhen">De CEN XSD zegt: Deprecated group for a BOOKING ARRANGEMENT</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.CommonSectionPointMember">De CEN XSD zegt: DEPRECATED - Kept for backwards compatibility POINT Member of a COMMON SECTION.]</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ConnectingJourneyRef">De CEN XSD zegt: DEPRECATE: JOURNEY that feeds the INTERCHANGE. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.DriverRef">De CEN XSD zegt: ** DEPRECATED ** not to be used - It is expected that the driver's DUTY refer the DatedJourneyPattern, not the way arround ! -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.Entrance">De CEN XSD zegt: A physical entrance or exit to/from a SITE. May be a door, barrier, gate or other recognizable point of access. The ENTRANCE is an abstract Transmodel object and therefore should not be used as an instance (use specialisations like StopPlaceEntrance, PointOfInterestEntrance, etc.). It still has abstract="false" for backward compatibility, but using it as an instance is DEPRECATED from v2.0 and it will be formally changed to abstract in v3.0. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ExternalConnectionLinkRef">De CEN XSD zegt: An alternative code that uniquely identifies the CONNECTION link Specifically for use in AVMS systems that require an alias, if. For VDV compatibility. DEPRECATED - use privateCodes. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ExternalDatedVehicleJourneyRef">De CEN XSD zegt: An alternative code that uniquely identifies theDATED VEHICLE JOURNEY. Specifically for use in AVMS systems. For VDV compatibility. DEPRECATED. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ExternalDirectionRef">De CEN XSD zegt: An alternative code that uniquely identifies the DIRECTION specifically for use in AVMS systems. For VDV compatibility. DEPRECATED - use privateCodes. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ExternalInterchangeRef">De CEN XSD zegt: An alternative code that uniquely identifies the INTERCHANGE. Specifically for use in AVMS systems. For VDV compatibility. DEPRECATED - use privateCodes. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ExternalLineRef">De CEN XSD zegt: An alternative code that uniquely identifies the LINE specifically for use in AVMS systems. For VDV compatibility. DEPRECATED - use privateCodes -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ExternalOperatorRef">De CEN XSD zegt: An alternative code that uniquely identifies the OPERATOR. Specifically for use in AVMS systems. For VDV compatibility. DEPRECATED - use privateCodes. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ExternalProductCategoryRef">De CEN XSD zegt: An alternative code that uniquely identifies the PRODUCT CATEGORY. Specifically for use in AVMS systems that require an alias, if code is different from main identifier. For VDV compatibility. DEPRECATED - use privateCodes -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ExternalStopPointRef">De CEN XSD zegt: An alternative code that uniquely identifies the STOP POINT. pecifically for use in AVMS systems that require an alias, if. For VDV compatibility. DEPRECATED - use privateCodes. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ExternalVehicleJourneyRef">De CEN XSD zegt: An alternative code that uniquely identifies the JOURNEY. Specifically for use in AVMS systems. For VDV compatibility. DEPRECATED - use privateCodes. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.FlexibleLine">De CEN XSD zegt: A group of FLEXIBLE ROUTEs of which is generally known to the public by a similar name or number and which have common booking arrangements. DEPRECATED: please use LINE instead. +v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.FlexibleLineType">De CEN XSD zegt: Type of FLEXIBLE LINE is DEPRECATED: please use Type of LINE. -v2.0.</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.FromJourneyPatternRef">De CEN XSD zegt: DEPRECATE: JOURNEY PATTERN that feeds INTERCHANGE. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.FromJourneyRef">De CEN XSD zegt: DEPRECATE: JOURNEY that feeds JOURNEY MEETING. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.FromPointInJourneyPatternRef">De CEN XSD zegt: DEPRECATE: POINT IN JOURNEY PATTERN of feeder journey JOURNEY PATTERN. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.FuelType">De CEN XSD zegt: The type of fuel used by a vehicle of the type. DEPRECATED -v2.0 [In the same place the schema has FuelTypes.]</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.LatestBookingTime">De CEN XSD zegt: Deprecated group for a BOOKING ARRANGEMENT</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.LineSectionPointMember">De CEN XSD zegt: [DEPRECATED - use POINT ON LINE SECTION INSTEAD] An ordered set of LINKs for a line.</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.MaximumBookingPeriod">De CEN XSD zegt: Deprecated group for a BOOKING ARRANGEMENT</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.MinimumBookingPeriod">De CEN XSD zegt: Deprecated group for a BOOKING ARRANGEMENT</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.NavigationPath">De CEN XSD zegt: DEPRECATED use SITE NAVIGATION instead</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.NavigationPathRef">De CEN XSD zegt: DEPRECATED use Reference to a SIteNavigationPath v.20</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.OrganisationRef">De CEN XSD zegt: DEPRECATED reference to any ORGANISATION meeting the substitutiongroup. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ParentRef">De CEN XSD zegt: DEPRECATED As not integrity checked.</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.PassengerSeatRef">De CEN XSD zegt: Reference to a PASSENGER SEAT +v1.1 DEPRECATED Use PASSENGER SPOT instead. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.PathJunction">De CEN XSD zegt: DEPRECATED: Use SITE PATH JUNCTION. Designated point, inside a SITE ie STOP PLACE or POINT OF INTEREST, at which two or more PATH LINKs may connect or branch. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.PathLink">De CEN XSD zegt: DEPRECATED - use SITE PATH LINK</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.PathLinkRef">De CEN XSD zegt: Reference to a SITE PATH LINK. DEPRECATED use SitePathLinkRef+v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.PaymentMethod">De CEN XSD zegt: DEPRECATED - use PaymentMethods on RESELLING</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.PlaceRef">De CEN XSD zegt: DEPRECATED: Reference to a PLACE, including QUAY, ACCESS SPACE, BOARDING POSITION or other node of a SITE. Use more specifc SITE COMPONENT. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.PrivateCode">De CEN XSD zegt: Private code of the vehicle. DEPRECATED - use privateCodes. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.PropulsionType">De CEN XSD zegt: Type of power used. DEPRECATED -v2.0 [In the same place the schema has PropulsionTypes.]</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.RequestMethod">De CEN XSD zegt: Method to Request Stop in this particular service pattern; if none specified, as as per stop. DEPRECATED: USE BoardingRquestMethod OR AlightingRequestMethod INSTEAD. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.RequestMethodType">De CEN XSD zegt: Method of request stop. Default is noneRequired. DEPRECATED: USE BoardingRquestMethod OR AlightingRequestMethod INSTEAD. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ServiceBookingArrangements">De CEN XSD zegt: Booking Arrangements for service. DEPRECATED: use serviceBookingArrangements</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.SimpleValidityCondition">De CEN XSD zegt: OPTIMISATION Simple version of a VALIDITY CONDITION used in order to characterise a given VERSION of a VERSION FRAME. Comprises a simple period.Deprecated.</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ToJourneyPatternRef">De CEN XSD zegt: DEPRECATE: JOURNEY PATTERN that distributes from INTERCHANGE. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ToJourneyRef">De CEN XSD zegt: DEPRECATE: JOURNEY that distributes from JOURNEY MEETING. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.ToPointInJourneyPatternRef">De CEN XSD zegt: DEPRECATE: POINT IN JOURNEY PATTERN of distributor journey JOURNEY PATTERN. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.TrainElement">De CEN XSD zegt: According to Transmodel 6.2 This shoud really be called TRAIN ELEMENT TYPE and be abstract . Use as concrete element DEPRECATED - use more specific TRAILING ELEMENT TYPE or TRACTIVE ELEMENT TYPE subtypes, Shoul dbe renmaed and removed in V3.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.TrainElementRef">De CEN XSD zegt: DEPRECATED: renamed to TRAIN ELEMENT TYPE. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.TrainStopAssignment">De CEN XSD zegt: DEPRECATED - Use PASSENGER BOARDING POSITION ASSIGNMENT.</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.TrainStopAssignmentRef">De CEN XSD zegt: DEPRECATED - Use PASSENGER BOARDING POSITION ASSIGNMENT.</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.TripLegRef">De CEN XSD zegt: Reference to a PT RIDE LEG. DEPRECATED Use PtRideLeg instead. v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.TypeOfFuel">De CEN XSD zegt: The type of fuel used by a vehicle of the type. DEPRECATED NAME 1.2.2. Use FuelType. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.TypeOfProofRef">De CEN XSD zegt: DEPRECATED. Use typesOfProofAcceptedRef. -V2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.TypeOfVersion">De CEN XSD zegt: DEPRECATED: A classification of the VERSIONs. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.UicOperatingPeriod">De CEN XSD zegt: ** DEPRECATED ** not to be used - left available only to avoid breaking compatibility with old rail datasets -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.VehicleModes">De CEN XSD zegt: PUBLIC TRANPORT MODEs to which ACCESS RIGHTs apply. DEPRECATED - keep for backwards compatibility. -v1.2.2</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.Version">De CEN XSD zegt: DEPRECATED: A group of operational data instances which share the same VALIDITY CONDITIONs. A VERSION belongs to a unique VERSION FRAME and is characterized by a unique TYPE OF VERSION. E.g. NETWORK VERSION for Line 12 starting from 2000-01-01. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.WheelchairVehicleEquipmentRef">De CEN XSD zegt: DEPRECATED -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.WheelchairVehicleRef">De CEN XSD zegt: Reference to a WHEELCHAIR VEHICLE EQUIPMENT. DEPRECATED -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.members">De CEN XSD zegt: [DEPRECATED: renamed to PointsOnSection - included for backwards comaptibilty - use PointsOnSection instead Ordered collection of POINTS used in the COMMON SECTION.</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.reverseMembers">De CEN XSD zegt: DEPRECATED - use reversePoibtsOnSection instead Reverse direction ordered sequence of POINTS Used in the COMMON SECTION.</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.trainElements">De CEN XSD zegt: Train elements to which SCHEDULED STOP POINT is to be assigned. DEPRECATED -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.typesOfProofRequiredRef">De CEN XSD zegt: Types of document required as proof of identify. DEPRECATED. Use typesOfProofAcceptedRef. -V2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.versions">De CEN XSD zegt: DEPRECATED: Formal definitions of VERSIONs included in frame. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.AllVehicleModes">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance.; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local).</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.ChargingMomentType">De CEN XSD zegt: onStarThenAdjustAtEndOfFareDay: DEPRECATED TYPO. -v1.2.2</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.CheckConstraintProcess">De CEN XSD zegt: checkout: DEPRECATED</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.CheckProcess">De CEN XSD zegt: checkout: DEPRECATED</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.ConnectingVehicleModes">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance.; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local).</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.Covered">De CEN XSD zegt: false: Value to be used, if covered is used as a "boolean". Equals outdoors. Deprecated. -v2.0; true: Value to be used, if covered is used as a "boolean". Equals covered. Deprecated. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.DaysOfWeek">De CEN XSD zegt: Weekdays: In western countries means Monday to Friday. A better way to model this is with a Name or Description on a parent element such as AvailabilityCondition. DEPRECATED -v2.0; Weekend: In western countries means Saturday and Sunday. A better way to model this is with a Name or Description on a parent element such as AvailabilityCondition. DEPRECATED -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.DefaultMode">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance.; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local).</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.FromMode">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance.; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local).</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.MetroSubmode">De CEN XSD zegt: tube: DEPRECATED. Use metro</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.Mode">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance.; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local).</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.NameType">De CEN XSD zegt: translation: Deprecated in v2.0 for AlternativeName. Use MultiligualString directly with Text subelements.</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.OccupancyLevel">De CEN XSD zegt: seatsAvailable: (SIRI 2.1) deprecated - use a more specific value; standingAvailable: (SIRI 2.1) deprecated - use a more specific value</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.OtherTransportModes">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance.; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local).</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.ParkingLayout">De CEN XSD zegt: cycleHire: DEPRECATED - use onPavement instead. -v1.2.2</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.PowerCouplingType">De CEN XSD zegt: pantographAbove: DEPRECATED. Will be panthograph. -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.PrimaryMode">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance. -v2.0; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local). -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.RequiresNightsAway">De CEN XSD zegt: Weekdays: In western countries means Monday to Friday. A better way to model this is with a Name or Description on a parent element such as AvailabilityCondition. DEPRECATED -v2.0; Weekend: In western countries means Saturday and Sunday. A better way to model this is with a Name or Description on a parent element such as AvailabilityCondition. DEPRECATED -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.ToMode">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance.; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local).</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.TransportMode">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance. -v2.0; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local). -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.TransportModes">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance. -v2.0; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local). -v2.0</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.VehicleMode">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance.; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local).</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.waarde.VehicleModes">De CEN XSD zegt: intercityRail: DEPRECATED. Use mode rail with RailSubmode longDistance.; urbanRail: DEPRECATED. Use mode metro with MetroSubmode urbanRail (or in some few cases rail with RailSubmode local).</sch:diagnostic>
+    <sch:diagnostic id="CEN.verouderd.order">Laat het attribuut order weg: in NeTEx 2.0 telt de volgorde in het bestand. De CEN XSD markeert elk attribuut order met -v2.0.</sch:diagnostic>
+  </sch:diagnostics>
+</sch:schema>
